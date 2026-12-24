@@ -2,6 +2,8 @@
 
 [**What Do AI-Generated Tests Contribute to Evaluation?**](https://openreview.net/forum?id=PbGc4khrjc) · [Paper PDF](https://openreview.net/pdf?id=PbGc4khrjc) · [Supplement](https://openreview.net/attachment?id=PbGc4khrjc&name=supplementary_material) · [Methods](evidence/docs/METHODS.md) · [Result map](evidence/docs/RESULTS_REPRODUCTION.md)
 
+Fengshuo Liu, Zeyuan Wang, Jing Wang, Lie Luo, Ying Liu, Ruize Sun, Zhenghan Song, Yanran Li
+
 Can a test written with feedback from one program catch a bug in another solution to the same task? We freeze generated inputs before evaluating other programs and ask two questions.
 
 * **What did the full suite miss?** We confirmed one HumanEval omission and no further cases on a separate panel of 120 programs selected in advance.
@@ -23,7 +25,7 @@ python3 -B verify.py
 | Which failures were retained? | [Per-program observations](evidence/studies/repetition/EVALUATION_TABLE.json) and [calculation](evidence/studies/repetition/recompute.py) |
 | What explains the HumanEval examples? | [Date and longest-string cases, selection baselines](evidence/rebuttal/README.md) |
 | How did the protocol transfer to competition problems? | [USACO cohorts, frozen inputs and verification scripts](evidence/studies/usaco/README.md) |
-| Where are the MBPP+ observations and CodeT counts? | The [paper supplement](https://openreview.net/attachment?id=PbGc4khrjc&name=supplementary_material) includes `data/mbpp_programs.csv` and `data/external_input_availability.csv`. |
+| Where are the MBPP+ observations and CodeT counts? | [MBPP+ programs](data/mbpp_programs.csv) · [CodeT counts](data/external_input_availability.csv) · [All eight supplementary tables](data/README.md) |
 
 For a focused check, run `python3 -B verify.py --group rebuttal` or `python3 -B verify.py --group usaco` from the same directory. Numerical replay preserves unresolved observations. Assessing whether an input is valid under a task specification still requires reading the task. See [coverage and exclusions](evidence/docs/RELEASE_COVERAGE.md), [AI use](evidence/docs/AI_USE.md) and [figure instructions](evidence/README.md).
 
