@@ -1,0 +1,2184 @@
+{
+  "operation_id": "construction/HumanEval/2/0/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/2",
+    "prompt": "\n\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n",
+    "official_prompt": "\n\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n",
+    "entry_point": "truncate_number",
+    "contract": "\n    assert number > 0, \"invalid inputs\" # $_CONTRACT_$\n    assert isinstance(number, float), \"invalid inputs\" # $_CONTRACT_$\n    assert number != float(\"+inf\"), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "number",
+        "types": [
+          "float"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": "float"
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      3.5
+    ],
+    "common_observations": [
+      {
+        "args": [
+          3.5
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.1318722500000149
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "number",
+            "value": 0.5
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.1294523329997901
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "number",
+              "value": -0.5
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.12983320799958165
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "number",
+              "value": 0.5
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.13921754200055148
+          },
+          {
+            "status": "exception",
+            "error_type": "NameError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.12913558299987926
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "number",
+              "value": 0.5
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.1334467090000544
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "match",
+          "mismatch",
+          "match"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": 0.5,
+            "candidate": -0.5,
+            "reason": "value"
+          },
+          null,
+          {
+            "path": [],
+            "reference": {
+              "type": "number",
+              "value": 0.5
+            },
+            "candidate": null,
+            "reason": "type"
+          },
+          null
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\nimport math\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    values = [1.0, 2.0, 3.0, 3.5, 1.33, 123.456, 999999.0, 0.5]\\n    for base in (1.0, 2.0, 10.0, 100.0, 999999.0):\\n        values.append(math.nextafter(base, 0.0))\\n        if base < 999999.0:\\n            values.append(math.nextafter(base, math.inf))\\n    fractions = (0.1, 0.25, 0.49, 0.5, 0.51, 0.75, 0.99)\\n    for _ in range(24):\\n        integer = rng.randint(1, 999999)\\n        fraction = fractions[rng.randrange(len(fractions))]\\n        values.append(float(integer) + fraction)\\n    rng.shuffle(values)\\n    return [[value] for value in values[:32]]\\n\",\"strategy_description\":\"Generate deterministic positive finite float probes covering exact integers, ordinary fractional values, half-integers, values near integer boundaries, and varied large magnitudes. These distinguish the correct int-based fractional-part behavior from round- and ceil-based constructions.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": [
+            [
+              307600.75
+            ],
+            [
+              1.0
+            ],
+            [
+              123.456
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              74186.49
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              427073.25
+            ],
+            [
+              785681.25
+            ],
+            [
+              494596.75
+            ],
+            [
+              910009.75
+            ],
+            [
+              339215.51
+            ],
+            [
+              840081.25
+            ],
+            [
+              520636.99
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              772896.51
+            ],
+            [
+              739947.51
+            ],
+            [
+              197858.1
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              1.33
+            ],
+            [
+              385634.99
+            ],
+            [
+              209384.25
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              104330.51
+            ],
+            [
+              750796.75
+            ],
+            [
+              999999.0
+            ],
+            [
+              194547.5
+            ],
+            [
+              2.0
+            ],
+            [
+              913811.49
+            ],
+            [
+              3.0
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              100.00000000000001
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              405078.5
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              752192.25
+            ],
+            [
+              637378.99
+            ],
+            [
+              105062.75
+            ],
+            [
+              197021.75
+            ],
+            [
+              431791.49
+            ],
+            [
+              886520.5
+            ],
+            [
+              3.0
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              2.0
+            ],
+            [
+              564775.75
+            ],
+            [
+              302353.51
+            ],
+            [
+              317644.5
+            ],
+            [
+              152550.99
+            ],
+            [
+              656087.49
+            ],
+            [
+              0.5
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              370880.75
+            ],
+            [
+              491714.49
+            ],
+            [
+              123774.25
+            ],
+            [
+              1.0
+            ],
+            [
+              73626.1
+            ],
+            [
+              282093.51
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              999999.0
+            ],
+            [
+              3.5
+            ],
+            [
+              1.33
+            ],
+            [
+              486850.5
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              172040.25
+            ],
+            [
+              999999.0
+            ],
+            [
+              287582.49
+            ],
+            [
+              418013.5
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              815458.1
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              340621.25
+            ],
+            [
+              2.0
+            ],
+            [
+              907814.25
+            ],
+            [
+              3.0
+            ],
+            [
+              0.5
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              694099.51
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              867389.75
+            ],
+            [
+              680067.51
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              61756.99
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              557493.99
+            ],
+            [
+              952844.1
+            ],
+            [
+              251144.99
+            ],
+            [
+              1.33
+            ],
+            [
+              3.5
+            ],
+            [
+              104648.51
+            ],
+            [
+              457523.99
+            ],
+            [
+              776826.75
+            ],
+            [
+              80092.1
+            ],
+            [
+              1.0
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              340023.75
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              3.5
+            ],
+            [
+              332096.75
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              602319.49
+            ],
+            [
+              964710.1
+            ],
+            [
+              884493.51
+            ],
+            [
+              999999.0
+            ],
+            [
+              244718.51
+            ],
+            [
+              347227.5
+            ],
+            [
+              857362.5
+            ],
+            [
+              294152.1
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              0.5
+            ],
+            [
+              1.33
+            ],
+            [
+              691593.49
+            ],
+            [
+              996879.5
+            ],
+            [
+              553791.1
+            ],
+            [
+              525687.25
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              551937.49
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              394530.49
+            ],
+            [
+              716035.51
+            ],
+            [
+              387306.25
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              325142.1
+            ],
+            [
+              542349.5
+            ],
+            [
+              2.0
+            ],
+            [
+              3.0
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              977786.51
+            ],
+            [
+              201060.25
+            ],
+            [
+              138008.25
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              770908.1
+            ],
+            [
+              838815.5
+            ],
+            [
+              395524.99
+            ],
+            [
+              174633.5
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              999999.0
+            ],
+            [
+              83706.1
+            ],
+            [
+              1.33
+            ],
+            [
+              870172.5
+            ],
+            [
+              246426.1
+            ],
+            [
+              806152.25
+            ],
+            [
+              823566.99
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              792923.49
+            ],
+            [
+              535768.5
+            ],
+            [
+              0.5
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              472725.5
+            ],
+            [
+              1.0
+            ],
+            [
+              755135.49
+            ],
+            [
+              963423.99
+            ],
+            [
+              3.5
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              123.456
+            ],
+            [
+              495058.1
+            ],
+            [
+              0.9999999999999999
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              507561.99
+            ],
+            [
+              0.5
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              244347.1
+            ],
+            [
+              3.0
+            ],
+            [
+              534375.49
+            ],
+            [
+              1.33
+            ],
+            [
+              163136.75
+            ],
+            [
+              1.0
+            ],
+            [
+              999999.0
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              612139.75
+            ],
+            [
+              611823.49
+            ],
+            [
+              804852.75
+            ],
+            [
+              133506.51
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              123.456
+            ],
+            [
+              583446.51
+            ],
+            [
+              279339.49
+            ],
+            [
+              2.0
+            ],
+            [
+              652270.51
+            ],
+            [
+              394522.1
+            ],
+            [
+              866581.5
+            ],
+            [
+              945279.75
+            ],
+            [
+              227665.51
+            ],
+            [
+              73534.1
+            ],
+            [
+              413082.1
+            ],
+            [
+              914596.49
+            ],
+            [
+              10.000000000000002
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              733655.49
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              49328.25
+            ],
+            [
+              127572.75
+            ],
+            [
+              138389.99
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              1.0
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              2.0
+            ],
+            [
+              801089.49
+            ],
+            [
+              0.5
+            ],
+            [
+              15709.25
+            ],
+            [
+              769180.75
+            ],
+            [
+              693676.1
+            ],
+            [
+              355387.49
+            ],
+            [
+              1.33
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              689348.99
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              932599.51
+            ],
+            [
+              651440.51
+            ],
+            [
+              123.456
+            ],
+            [
+              926176.1
+            ],
+            [
+              617746.1
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              842166.51
+            ],
+            [
+              626890.99
+            ],
+            [
+              439501.75
+            ],
+            [
+              804619.99
+            ],
+            [
+              805959.5
+            ],
+            [
+              1.0000000000000002
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              591609.75
+            ],
+            [
+              967403.51
+            ],
+            [
+              676858.51
+            ],
+            [
+              619174.99
+            ],
+            [
+              1.0
+            ],
+            [
+              999999.0
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              411033.5
+            ],
+            [
+              402587.5
+            ],
+            [
+              518011.99
+            ],
+            [
+              73428.1
+            ],
+            [
+              3.0
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              674546.25
+            ],
+            [
+              2.0
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              0.5
+            ],
+            [
+              973435.5
+            ],
+            [
+              591791.5
+            ],
+            [
+              123.456
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              136473.1
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              26438.25
+            ],
+            [
+              273597.49
+            ],
+            [
+              585918.75
+            ],
+            [
+              1.33
+            ],
+            [
+              724087.49
+            ],
+            [
+              773735.1
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": [
+            [
+              307600.75
+            ],
+            [
+              1.0
+            ],
+            [
+              123.456
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              74186.49
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              427073.25
+            ],
+            [
+              785681.25
+            ],
+            [
+              494596.75
+            ],
+            [
+              910009.75
+            ],
+            [
+              339215.51
+            ],
+            [
+              840081.25
+            ],
+            [
+              520636.99
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              772896.51
+            ],
+            [
+              739947.51
+            ],
+            [
+              197858.1
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              1.33
+            ],
+            [
+              385634.99
+            ],
+            [
+              209384.25
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              104330.51
+            ],
+            [
+              750796.75
+            ],
+            [
+              999999.0
+            ],
+            [
+              194547.5
+            ],
+            [
+              2.0
+            ],
+            [
+              913811.49
+            ],
+            [
+              3.0
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              100.00000000000001
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.13714949999939563
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              405078.5
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              752192.25
+            ],
+            [
+              637378.99
+            ],
+            [
+              105062.75
+            ],
+            [
+              197021.75
+            ],
+            [
+              431791.49
+            ],
+            [
+              886520.5
+            ],
+            [
+              3.0
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              2.0
+            ],
+            [
+              564775.75
+            ],
+            [
+              302353.51
+            ],
+            [
+              317644.5
+            ],
+            [
+              152550.99
+            ],
+            [
+              656087.49
+            ],
+            [
+              0.5
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              370880.75
+            ],
+            [
+              491714.49
+            ],
+            [
+              123774.25
+            ],
+            [
+              1.0
+            ],
+            [
+              73626.1
+            ],
+            [
+              282093.51
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              999999.0
+            ],
+            [
+              3.5
+            ],
+            [
+              1.33
+            ],
+            [
+              486850.5
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.13876929100024427
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              172040.25
+            ],
+            [
+              999999.0
+            ],
+            [
+              287582.49
+            ],
+            [
+              418013.5
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              815458.1
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              340621.25
+            ],
+            [
+              2.0
+            ],
+            [
+              907814.25
+            ],
+            [
+              3.0
+            ],
+            [
+              0.5
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              694099.51
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              867389.75
+            ],
+            [
+              680067.51
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              61756.99
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              557493.99
+            ],
+            [
+              952844.1
+            ],
+            [
+              251144.99
+            ],
+            [
+              1.33
+            ],
+            [
+              3.5
+            ],
+            [
+              104648.51
+            ],
+            [
+              457523.99
+            ],
+            [
+              776826.75
+            ],
+            [
+              80092.1
+            ],
+            [
+              1.0
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.170374167000773
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              340023.75
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              3.5
+            ],
+            [
+              332096.75
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              602319.49
+            ],
+            [
+              964710.1
+            ],
+            [
+              884493.51
+            ],
+            [
+              999999.0
+            ],
+            [
+              244718.51
+            ],
+            [
+              347227.5
+            ],
+            [
+              857362.5
+            ],
+            [
+              294152.1
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              0.5
+            ],
+            [
+              1.33
+            ],
+            [
+              691593.49
+            ],
+            [
+              996879.5
+            ],
+            [
+              553791.1
+            ],
+            [
+              525687.25
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              551937.49
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              394530.49
+            ],
+            [
+              716035.51
+            ],
+            [
+              387306.25
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              325142.1
+            ],
+            [
+              542349.5
+            ],
+            [
+              2.0
+            ],
+            [
+              3.0
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.15467900000021473
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              977786.51
+            ],
+            [
+              201060.25
+            ],
+            [
+              138008.25
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              770908.1
+            ],
+            [
+              838815.5
+            ],
+            [
+              395524.99
+            ],
+            [
+              174633.5
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              999999.0
+            ],
+            [
+              83706.1
+            ],
+            [
+              1.33
+            ],
+            [
+              870172.5
+            ],
+            [
+              246426.1
+            ],
+            [
+              806152.25
+            ],
+            [
+              823566.99
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              792923.49
+            ],
+            [
+              535768.5
+            ],
+            [
+              0.5
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              472725.5
+            ],
+            [
+              1.0
+            ],
+            [
+              755135.49
+            ],
+            [
+              963423.99
+            ],
+            [
+              3.5
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              123.456
+            ],
+            [
+              495058.1
+            ],
+            [
+              0.9999999999999999
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.1482654999999795
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              507561.99
+            ],
+            [
+              0.5
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              244347.1
+            ],
+            [
+              3.0
+            ],
+            [
+              534375.49
+            ],
+            [
+              1.33
+            ],
+            [
+              163136.75
+            ],
+            [
+              1.0
+            ],
+            [
+              999999.0
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              612139.75
+            ],
+            [
+              611823.49
+            ],
+            [
+              804852.75
+            ],
+            [
+              133506.51
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              123.456
+            ],
+            [
+              583446.51
+            ],
+            [
+              279339.49
+            ],
+            [
+              2.0
+            ],
+            [
+              652270.51
+            ],
+            [
+              394522.1
+            ],
+            [
+              866581.5
+            ],
+            [
+              945279.75
+            ],
+            [
+              227665.51
+            ],
+            [
+              73534.1
+            ],
+            [
+              413082.1
+            ],
+            [
+              914596.49
+            ],
+            [
+              10.000000000000002
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.14073583299978054
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              733655.49
+            ],
+            [
+              2.0000000000000004
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              49328.25
+            ],
+            [
+              127572.75
+            ],
+            [
+              138389.99
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              1.0
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              2.0
+            ],
+            [
+              801089.49
+            ],
+            [
+              0.5
+            ],
+            [
+              15709.25
+            ],
+            [
+              769180.75
+            ],
+            [
+              693676.1
+            ],
+            [
+              355387.49
+            ],
+            [
+              1.33
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              689348.99
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              932599.51
+            ],
+            [
+              651440.51
+            ],
+            [
+              123.456
+            ],
+            [
+              926176.1
+            ],
+            [
+              617746.1
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              842166.51
+            ],
+            [
+              626890.99
+            ],
+            [
+              439501.75
+            ],
+            [
+              804619.99
+            ],
+            [
+              805959.5
+            ],
+            [
+              1.0000000000000002
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.1385229999996227
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              591609.75
+            ],
+            [
+              967403.51
+            ],
+            [
+              676858.51
+            ],
+            [
+              619174.99
+            ],
+            [
+              1.0
+            ],
+            [
+              999999.0
+            ],
+            [
+              1.0000000000000002
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              99.99999999999999
+            ],
+            [
+              411033.5
+            ],
+            [
+              402587.5
+            ],
+            [
+              518011.99
+            ],
+            [
+              73428.1
+            ],
+            [
+              3.0
+            ],
+            [
+              9.999999999999998
+            ],
+            [
+              674546.25
+            ],
+            [
+              2.0
+            ],
+            [
+              10.000000000000002
+            ],
+            [
+              0.5
+            ],
+            [
+              973435.5
+            ],
+            [
+              591791.5
+            ],
+            [
+              123.456
+            ],
+            [
+              0.9999999999999999
+            ],
+            [
+              999998.9999999999
+            ],
+            [
+              136473.1
+            ],
+            [
+              100.00000000000001
+            ],
+            [
+              26438.25
+            ],
+            [
+              273597.49
+            ],
+            [
+              585918.75
+            ],
+            [
+              1.33
+            ],
+            [
+              724087.49
+            ],
+            [
+              773735.1
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.1382032089995846
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        3.5
+      ],
+      [
+        1.33
+      ],
+      [
+        123.456
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "7886438fc9b1ef65d5c2015fb78979232b0dcf0685c68447ff935191de050529",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "9c55382aa649492555747a7296735f5a3597a5da0cce4e07565223a8196f3fe9",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "dae82589cd15510f14490d87880460dc025d5ad39889169097895927c742b3f1",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "f38cf5b5459adfb7f01f1487379e8bf5133e77709c002341dad6761efc577a26",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

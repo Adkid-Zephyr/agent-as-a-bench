@@ -1,0 +1,1089 @@
+{
+  "operation_id": "construction/HumanEval/43/2/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/43",
+    "prompt": "\n\ndef pairs_sum_to_zero(l):\n    \"\"\"\n    pairs_sum_to_zero takes a list of integers as an input.\n    it returns True if there are two distinct elements in the list that\n    sum to zero, and False otherwise.\n    >>> pairs_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> pairs_sum_to_zero([1, 3, -2, 1])\n    False\n    >>> pairs_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> pairs_sum_to_zero([2, 4, -5, 3, 5, 7])\n    True\n    >>> pairs_sum_to_zero([1])\n    False\n    \"\"\"\n",
+    "official_prompt": "\n\ndef pairs_sum_to_zero(l):\n    \"\"\"\n    pairs_sum_to_zero takes a list of integers as an input.\n    it returns True if there are two distinct elements in the list that\n    sum to zero, and False otherwise.\n    >>> pairs_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> pairs_sum_to_zero([1, 3, -2, 1])\n    False\n    >>> pairs_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> pairs_sum_to_zero([2, 4, -5, 3, 5, 7])\n    True\n    >>> pairs_sum_to_zero([1])\n    False\n    \"\"\"\n",
+    "entry_point": "pairs_sum_to_zero",
+    "contract": "\n    assert all([isinstance(v, int) for v in l]), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "l",
+        "types": [
+          "list"
+        ],
+        "source": "observed_type_restriction",
+        "annotation": null
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      [
+        1,
+        3,
+        5,
+        0
+      ]
+    ],
+    "common_observations": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            5,
+            0
+          ]
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.08647508300055051
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": false
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.08097083400207339
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08106620800026576
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.07938783300051
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08337845799906063
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.07904583299750811
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "match",
+          "match",
+          "mismatch"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": false,
+            "candidate": true,
+            "reason": "value"
+          },
+          null,
+          null,
+          {
+            "path": [
+              "value"
+            ],
+            "reference": false,
+            "candidate": true,
+            "reason": "value"
+          }
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef G(seed):\\n    r = random.Random(seed)\\n    mode = r.randrange(8)\\n    if mode == 0:\\n        return [[0]]\\n    if mode == 1:\\n        return [[0, r.choice([-1000000, -7, -1, 1, 7, 1000000])]]\\n    if mode == 2:\\n        x = r.choice([i for i in range(-1000000, 1000001) if i != 0])\\n        return [[x, -x]]\\n    if mode == 3:\\n        x = r.choice([i for i in range(-1000000, 1000001) if i != 0])\\n        extras = [r.randrange(-1000000, 1000001) for _ in range(r.randrange(0, 5))]\\n        return [[x, -x] + extras]\\n    if mode == 4:\\n        n = r.randrange(1, 7)\\n        values = []\\n        while len(values) < n:\\n            x = r.randrange(-1000000, 1000001)\\n            if x != 0 and -x not in values and x not in values:\\n                values.append(x)\\n        return [values]\\n    if mode == 5:\\n        x = r.choice([i for i in range(-1000000, 1000001) if i != 0])\\n        return [[x, x]]\\n    if mode == 6:\\n        x = r.choice([i for i in range(-1000000, 1000001) if i != 0])\\n        return [[0, x, x]]\\n    n = r.randrange(2, 9)\\n    values = [r.randrange(-1000000, 1000001) for _ in range(n)]\\n    return [values]\\n\\nstrategy_description = \\\"Use targeted deterministic probes for the reference's zero-handling bug and for nonzero opposite pairs, which distinguish the candidate implementations. Supplement with random no-pair, duplicate, and mixed lists within the legal integer-list domain.\\\"\\n\",\"strategy_description\":\"Use targeted deterministic probes for the reference's zero-handling bug and for nonzero opposite pairs, which distinguish the candidate implementations. Supplement with random no-pair, duplicate, and mixed lists within the legal integer-list domain.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": [
+            [
+              719873,
+              -837602,
+              787294
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04689170900019235
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04686991699782084
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04671737500029849
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04664237500037416
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04653570799928275
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04739729100037948
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              797919,
+              -933365,
+              552841
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04574266700001317
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04683037500217324
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04554041699884692
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04683833300077822
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04637874999752967
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04642412499742932
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              740200,
+              740200
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04740133300219895
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04783695900187013
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04541625000274507
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04599791700093192
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04658175000076881
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04645279200121877
+            }
+          ],
+          "outcomes": [
+            "mismatch",
+            "match",
+            "match",
+            "mismatch"
+          ],
+          "first_differences": [
+            {
+              "path": [
+                "value"
+              ],
+              "reference": false,
+              "candidate": true,
+              "reason": "value"
+            },
+            null,
+            null,
+            {
+              "path": [
+                "value"
+              ],
+              "reference": false,
+              "candidate": true,
+              "reason": "value"
+            }
+          ]
+        },
+        {
+          "args": [
+            [
+              188276,
+              -188276
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04894004100060556
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04683416699845111
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.045634665999386925
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04685208299997612
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.045718124998529674
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04795416699926136
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "mismatch",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            {
+              "path": [
+                "value"
+              ],
+              "reference": true,
+              "candidate": false,
+              "reason": "value"
+            },
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              291848,
+              -291848
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04875279200132354
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.048160374997678446
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04735616700054379
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04950629199811374
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.046817084003123455
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.050482875001762295
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "mismatch",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            {
+              "path": [
+                "value"
+              ],
+              "reference": true,
+              "candidate": false,
+              "reason": "value"
+            },
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              822990,
+              -822990,
+              -777465
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04667233299915097
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.046886125001037726
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04629083399777301
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.0514115000005404
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.0491184999991674
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.05095991700000013
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "mismatch",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            {
+              "path": [
+                "value"
+              ],
+              "reference": true,
+              "candidate": false,
+              "reason": "value"
+            },
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.0459897920009098
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04695250000077067
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04833791700002621
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.046582375001889886
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04891999999745167
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": true
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.05043450000084704
+            }
+          ],
+          "outcomes": [
+            "mismatch",
+            "match",
+            "match",
+            "mismatch"
+          ],
+          "first_differences": [
+            {
+              "path": [
+                "value"
+              ],
+              "reference": false,
+              "candidate": true,
+              "reason": "value"
+            },
+            null,
+            null,
+            {
+              "path": [
+                "value"
+              ],
+              "reference": false,
+              "candidate": true,
+              "reason": "value"
+            }
+          ]
+        },
+        {
+          "args": [
+            [
+              -579173,
+              328203
+            ]
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04600012499940931
+          },
+          "reference": {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.04700408300050185
+          },
+          "candidates": [
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.0494050840025011
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04637858400019468
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.04607274999943911
+            },
+            {
+              "status": "ok",
+              "typed": {
+                "type": "bool",
+                "value": false
+              },
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "wall_seconds": 0.0501753339995048
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": [
+            [
+              719873,
+              -837602,
+              787294
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.046531707997928606
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              797919,
+              -933365,
+              552841
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04624287499973434
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              0,
+              740200,
+              740200
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.09529241699783597
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              188276,
+              -188276
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.09816250000221771
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              291848,
+              -291848
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.08855941699948744
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              822990,
+              -822990,
+              -777465
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.08640200000081677
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              0
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.046906708001188235
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              -579173,
+              328203
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04708408299848088
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        [
+          1,
+          3,
+          5,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          -2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          2,
+          4,
+          -5,
+          3,
+          5,
+          7
+        ]
+      ],
+      [
+        [
+          1
+        ]
+      ],
+      [
+        [
+          -3,
+          9,
+          -1,
+          3,
+          2,
+          30
+        ]
+      ],
+      [
+        [
+          -3,
+          9,
+          -1,
+          3,
+          2,
+          31
+        ]
+      ],
+      [
+        [
+          -3,
+          9,
+          -1,
+          4,
+          2,
+          30
+        ]
+      ],
+      [
+        [
+          -3,
+          9,
+          -1,
+          4,
+          2,
+          31
+        ]
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "ebb6d91c20ac47b8fd7237a38e2f8f77b5548ee5034207234fb1bcc2816e6a89",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "724e0364471f51d06350ab480d9e85cde0efa9bf7cde4ab1aaca39cd87d36e4a",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "be810b5046b78e536bc10874b9ea4a08d1b393239c4cd0ac3776e7ef3f50cb5c",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "6b1af039246544ff0a97c96356b9ebeb44696c9298cd19a5d4f001e80a8023e7",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

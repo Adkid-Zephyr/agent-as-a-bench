@@ -1,0 +1,2960 @@
+{
+  "operation_id": "construction/HumanEval/24/1/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/24",
+    "prompt": "\n\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n",
+    "official_prompt": "\n\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n",
+    "entry_point": "largest_divisor",
+    "contract": "\n    assert type(n) == int, \"invalid inputs\" # $_CONTRACT_$\n    assert n > 1, \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "n",
+        "types": [
+          "int"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": "int"
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      3
+    ],
+    "common_observations": [
+      {
+        "args": [
+          3
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.09136770899931435
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "number",
+            "value": 1
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.07679466699846671
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "number",
+              "value": 3
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.0738218339974992
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "number",
+              "value": 1
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08004499999879044
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "number",
+              "value": 3
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.0890794589977304
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "number",
+              "value": 1
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.10691433300235076
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "match",
+          "mismatch",
+          "match"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": 1,
+            "candidate": 3,
+            "reason": "value"
+          },
+          null,
+          {
+            "path": [
+              "value"
+            ],
+            "reference": 1,
+            "candidate": 3,
+            "reason": "value"
+          },
+          null
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\nimport math\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    values = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 29, 31, 32, 35, 36, 37,  forty if False else 40, 49, 50,  sixty if False else 60, 64, 77, 81, 97, 100, 101, 121, 127, 128, 169, 199, 243, 256, 289, 997, 1000, 999983]\\n    values = [x for x in values if x > 1]\\n    for _ in range(24):\\n        kind = rng.randrange(6)\\n        if kind == 0:\\n            n = rng.randrange(2, 1000)\\n        elif kind == 1:\\n            a = rng.randrange(2, 1000)\\n            n = a * a\\n        elif kind == 2:\\n            a = rng.randrange(2, 500)\\n            b = rng.randrange(2, 500)\\n            n = a * b\\n        elif kind == 3:\\n            p = rng.choice([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47])\\n            n = p ** rng.randrange(1, 7)\\n        elif kind == 4:\\n            n = rng.randrange(2, 200) ** 2\\n        else:\\n            n = rng.randrange(2, 1000000)\\n        if n <= 1000000:\\n            values.append(n)\\n    selected = rng.sample(values, min(48, len(values)))\\n    return [[n] for n in selected]\\n\",\"strategy_description\":\"Generate deterministic legal integer probes spanning primes, small boundaries, prime powers, perfect squares, semiprimes, and varied random composites. These cases distinguish the correct largest proper divisor from constructions that mistakenly allow n itself.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": [
+            [
+              999983
+            ],
+            [
+              36
+            ],
+            [
+              27
+            ],
+            [
+              101
+            ],
+            [
+              127
+            ],
+            [
+              16807
+            ],
+            [
+              3721
+            ],
+            [
+              11
+            ],
+            [
+              19
+            ],
+            [
+              4
+            ],
+            [
+              21
+            ],
+            [
+              50
+            ],
+            [
+              31
+            ],
+            [
+              35
+            ],
+            [
+              12
+            ],
+            [
+              6
+            ],
+            [
+              81
+            ],
+            [
+              7569
+            ],
+            [
+              33489
+            ],
+            [
+              997
+            ],
+            [
+              29
+            ],
+            [
+              186246
+            ],
+            [
+              34969
+            ],
+            [
+              49
+            ],
+            [
+              5
+            ],
+            [
+              199
+            ],
+            [
+              695556
+            ],
+            [
+              23
+            ],
+            [
+              77
+            ],
+            [
+              64
+            ],
+            [
+              37
+            ],
+            [
+              40
+            ],
+            [
+              20
+            ],
+            [
+              18
+            ],
+            [
+              289
+            ],
+            [
+              2
+            ],
+            [
+              9
+            ],
+            [
+              49
+            ],
+            [
+              24
+            ],
+            [
+              17
+            ],
+            [
+              8
+            ],
+            [
+              10
+            ],
+            [
+              100
+            ],
+            [
+              837
+            ],
+            [
+              817
+            ],
+            [
+              243
+            ],
+            [
+              394384
+            ],
+            [
+              169
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              49
+            ],
+            [
+              27
+            ],
+            [
+              60
+            ],
+            [
+              529
+            ],
+            [
+              10
+            ],
+            [
+              40
+            ],
+            [
+              21
+            ],
+            [
+              97
+            ],
+            [
+              64
+            ],
+            [
+              866761
+            ],
+            [
+              1000
+            ],
+            [
+              127
+            ],
+            [
+              536267
+            ],
+            [
+              23
+            ],
+            [
+              20
+            ],
+            [
+              32
+            ],
+            [
+              755
+            ],
+            [
+              999983
+            ],
+            [
+              25
+            ],
+            [
+              31
+            ],
+            [
+              61009
+            ],
+            [
+              12
+            ],
+            [
+              355134
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ],
+            [
+              19
+            ],
+            [
+              851697
+            ],
+            [
+              29
+            ],
+            [
+              81
+            ],
+            [
+              279841
+            ],
+            [
+              81
+            ],
+            [
+              9
+            ],
+            [
+              36
+            ],
+            [
+              11
+            ],
+            [
+              5
+            ],
+            [
+              32041
+            ],
+            [
+              149814
+            ],
+            [
+              346921
+            ],
+            [
+              101
+            ],
+            [
+              13
+            ],
+            [
+              161
+            ],
+            [
+              20768
+            ],
+            [
+              16
+            ],
+            [
+              6889
+            ],
+            [
+              2
+            ],
+            [
+              199
+            ],
+            [
+              17
+            ],
+            [
+              243
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              24649
+            ],
+            [
+              5625
+            ],
+            [
+              999983
+            ],
+            [
+              128
+            ],
+            [
+              289
+            ],
+            [
+              40
+            ],
+            [
+              225803
+            ],
+            [
+              12
+            ],
+            [
+              17
+            ],
+            [
+              37
+            ],
+            [
+              32
+            ],
+            [
+              38809
+            ],
+            [
+              8
+            ],
+            [
+              997
+            ],
+            [
+              35
+            ],
+            [
+              2
+            ],
+            [
+              16
+            ],
+            [
+              121
+            ],
+            [
+              127
+            ],
+            [
+              4
+            ],
+            [
+              49
+            ],
+            [
+              25
+            ],
+            [
+              112906
+            ],
+            [
+              572
+            ],
+            [
+              64
+            ],
+            [
+              15
+            ],
+            [
+              10
+            ],
+            [
+              447
+            ],
+            [
+              3
+            ],
+            [
+              18225
+            ],
+            [
+              9
+            ],
+            [
+              256
+            ],
+            [
+              81
+            ],
+            [
+              27
+            ],
+            [
+              36
+            ],
+            [
+              3
+            ],
+            [
+              11
+            ],
+            [
+              45214
+            ],
+            [
+              24
+            ],
+            [
+              6
+            ],
+            [
+              23
+            ],
+            [
+              5
+            ],
+            [
+              654976
+            ],
+            [
+              289
+            ],
+            [
+              3600
+            ],
+            [
+              542
+            ],
+            [
+              358801
+            ],
+            [
+              72
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              25
+            ],
+            [
+              16351
+            ],
+            [
+              86976
+            ],
+            [
+              4
+            ],
+            [
+              289
+            ],
+            [
+              8
+            ],
+            [
+              83521
+            ],
+            [
+              13456
+            ],
+            [
+              29929
+            ],
+            [
+              4096
+            ],
+            [
+              27
+            ],
+            [
+              103092
+            ],
+            [
+              289
+            ],
+            [
+              16
+            ],
+            [
+              10404
+            ],
+            [
+              1000
+            ],
+            [
+              36
+            ],
+            [
+              3
+            ],
+            [
+              64
+            ],
+            [
+              101
+            ],
+            [
+              127
+            ],
+            [
+              100
+            ],
+            [
+              60
+            ],
+            [
+              35
+            ],
+            [
+              7
+            ],
+            [
+              6
+            ],
+            [
+              121
+            ],
+            [
+              18
+            ],
+            [
+              11
+            ],
+            [
+              340807
+            ],
+            [
+              9
+            ],
+            [
+              37
+            ],
+            [
+              24
+            ],
+            [
+              27295
+            ],
+            [
+              931225
+            ],
+            [
+              10
+            ],
+            [
+              21
+            ],
+            [
+              29
+            ],
+            [
+              97
+            ],
+            [
+              5
+            ],
+            [
+              952576
+            ],
+            [
+              997
+            ],
+            [
+              32
+            ],
+            [
+              231361
+            ],
+            [
+              32003
+            ],
+            [
+              1089
+            ],
+            [
+              2
+            ],
+            [
+              128
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              289
+            ],
+            [
+              922
+            ],
+            [
+              243
+            ],
+            [
+              6
+            ],
+            [
+              50
+            ],
+            [
+              127
+            ],
+            [
+              19
+            ],
+            [
+              8
+            ],
+            [
+              1521
+            ],
+            [
+              1000
+            ],
+            [
+              37
+            ],
+            [
+              4
+            ],
+            [
+              128
+            ],
+            [
+              11
+            ],
+            [
+              103823
+            ],
+            [
+              881721
+            ],
+            [
+              81
+            ],
+            [
+              60
+            ],
+            [
+              24244
+            ],
+            [
+              611
+            ],
+            [
+              27
+            ],
+            [
+              15
+            ],
+            [
+              3
+            ],
+            [
+              16
+            ],
+            [
+              30951
+            ],
+            [
+              29
+            ],
+            [
+              970225
+            ],
+            [
+              256
+            ],
+            [
+              6357
+            ],
+            [
+              14641
+            ],
+            [
+              18
+            ],
+            [
+              50440
+            ],
+            [
+              11556
+            ],
+            [
+              7744
+            ],
+            [
+              27556
+            ],
+            [
+              49
+            ],
+            [
+              15232
+            ],
+            [
+              199
+            ],
+            [
+              21
+            ],
+            [
+              101
+            ],
+            [
+              121
+            ],
+            [
+              10
+            ],
+            [
+              99864
+            ],
+            [
+              40
+            ],
+            [
+              31
+            ],
+            [
+              997
+            ],
+            [
+              272
+            ],
+            [
+              64
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              809020
+            ],
+            [
+              49
+            ],
+            [
+              431881
+            ],
+            [
+              8
+            ],
+            [
+              100
+            ],
+            [
+              997
+            ],
+            [
+              35
+            ],
+            [
+              31
+            ],
+            [
+              37
+            ],
+            [
+              9
+            ],
+            [
+              16
+            ],
+            [
+              19677
+            ],
+            [
+              199
+            ],
+            [
+              17716
+            ],
+            [
+              15
+            ],
+            [
+              14935
+            ],
+            [
+              25921
+            ],
+            [
+              73530
+            ],
+            [
+              77
+            ],
+            [
+              200
+            ],
+            [
+              10
+            ],
+            [
+              2
+            ],
+            [
+              29
+            ],
+            [
+              758708
+            ],
+            [
+              23
+            ],
+            [
+              36
+            ],
+            [
+              21
+            ],
+            [
+              358801
+            ],
+            [
+              886947
+            ],
+            [
+              756563
+            ],
+            [
+              40
+            ],
+            [
+              97
+            ],
+            [
+              121
+            ],
+            [
+              60
+            ],
+            [
+              2304
+            ],
+            [
+              27
+            ],
+            [
+              20
+            ],
+            [
+              1000
+            ],
+            [
+              19
+            ],
+            [
+              81
+            ],
+            [
+              11
+            ],
+            [
+              21025
+            ],
+            [
+              12
+            ],
+            [
+              25
+            ],
+            [
+              243
+            ],
+            [
+              169
+            ],
+            [
+              120980
+            ],
+            [
+              32
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              3
+            ],
+            [
+              27
+            ],
+            [
+              6
+            ],
+            [
+              127
+            ],
+            [
+              343
+            ],
+            [
+              624062
+            ],
+            [
+              100
+            ],
+            [
+              36
+            ],
+            [
+              804185
+            ],
+            [
+              1000
+            ],
+            [
+              169
+            ],
+            [
+              9
+            ],
+            [
+              155937
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              31
+            ],
+            [
+              101
+            ],
+            [
+              19
+            ],
+            [
+              16
+            ],
+            [
+              40
+            ],
+            [
+              47031
+            ],
+            [
+              8
+            ],
+            [
+              833864
+            ],
+            [
+              25
+            ],
+            [
+              370
+            ],
+            [
+              60
+            ],
+            [
+              25
+            ],
+            [
+              7225
+            ],
+            [
+              289
+            ],
+            [
+              199
+            ],
+            [
+              169
+            ],
+            [
+              8281
+            ],
+            [
+              21
+            ],
+            [
+              49
+            ],
+            [
+              18
+            ],
+            [
+              49761
+            ],
+            [
+              34990
+            ],
+            [
+              157609
+            ],
+            [
+              12
+            ],
+            [
+              325
+            ],
+            [
+              962361
+            ],
+            [
+              37
+            ],
+            [
+              999983
+            ],
+            [
+              23
+            ],
+            [
+              31
+            ],
+            [
+              20
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              169
+            ],
+            [
+              17
+            ],
+            [
+              26631
+            ],
+            [
+              997
+            ],
+            [
+              100
+            ],
+            [
+              36
+            ],
+            [
+              289
+            ],
+            [
+              766
+            ],
+            [
+              31
+            ],
+            [
+              7
+            ],
+            [
+              24
+            ],
+            [
+              965331
+            ],
+            [
+              97
+            ],
+            [
+              77
+            ],
+            [
+              32
+            ],
+            [
+              9
+            ],
+            [
+              12100
+            ],
+            [
+              161025
+            ],
+            [
+              676
+            ],
+            [
+              1000
+            ],
+            [
+              50
+            ],
+            [
+              364816
+            ],
+            [
+              127
+            ],
+            [
+              11
+            ],
+            [
+              3
+            ],
+            [
+              21
+            ],
+            [
+              999983
+            ],
+            [
+              673299
+            ],
+            [
+              6
+            ],
+            [
+              35
+            ],
+            [
+              5625
+            ],
+            [
+              16
+            ],
+            [
+              17424
+            ],
+            [
+              25
+            ],
+            [
+              81
+            ],
+            [
+              307350
+            ],
+            [
+              18
+            ],
+            [
+              19
+            ],
+            [
+              12
+            ],
+            [
+              199
+            ],
+            [
+              40
+            ],
+            [
+              82944
+            ],
+            [
+              10
+            ],
+            [
+              29
+            ],
+            [
+              5
+            ],
+            [
+              121
+            ],
+            [
+              27
+            ],
+            [
+              23
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": [
+            [
+              999983
+            ],
+            [
+              36
+            ],
+            [
+              27
+            ],
+            [
+              101
+            ],
+            [
+              127
+            ],
+            [
+              16807
+            ],
+            [
+              3721
+            ],
+            [
+              11
+            ],
+            [
+              19
+            ],
+            [
+              4
+            ],
+            [
+              21
+            ],
+            [
+              50
+            ],
+            [
+              31
+            ],
+            [
+              35
+            ],
+            [
+              12
+            ],
+            [
+              6
+            ],
+            [
+              81
+            ],
+            [
+              7569
+            ],
+            [
+              33489
+            ],
+            [
+              997
+            ],
+            [
+              29
+            ],
+            [
+              186246
+            ],
+            [
+              34969
+            ],
+            [
+              49
+            ],
+            [
+              5
+            ],
+            [
+              199
+            ],
+            [
+              695556
+            ],
+            [
+              23
+            ],
+            [
+              77
+            ],
+            [
+              64
+            ],
+            [
+              37
+            ],
+            [
+              40
+            ],
+            [
+              20
+            ],
+            [
+              18
+            ],
+            [
+              289
+            ],
+            [
+              2
+            ],
+            [
+              9
+            ],
+            [
+              49
+            ],
+            [
+              24
+            ],
+            [
+              17
+            ],
+            [
+              8
+            ],
+            [
+              10
+            ],
+            [
+              100
+            ],
+            [
+              837
+            ],
+            [
+              817
+            ],
+            [
+              243
+            ],
+            [
+              394384
+            ],
+            [
+              169
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06378187500013155
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              49
+            ],
+            [
+              27
+            ],
+            [
+              60
+            ],
+            [
+              529
+            ],
+            [
+              10
+            ],
+            [
+              40
+            ],
+            [
+              21
+            ],
+            [
+              97
+            ],
+            [
+              64
+            ],
+            [
+              866761
+            ],
+            [
+              1000
+            ],
+            [
+              127
+            ],
+            [
+              536267
+            ],
+            [
+              23
+            ],
+            [
+              20
+            ],
+            [
+              32
+            ],
+            [
+              755
+            ],
+            [
+              999983
+            ],
+            [
+              25
+            ],
+            [
+              31
+            ],
+            [
+              61009
+            ],
+            [
+              12
+            ],
+            [
+              355134
+            ],
+            [
+              3
+            ],
+            [
+              6
+            ],
+            [
+              19
+            ],
+            [
+              851697
+            ],
+            [
+              29
+            ],
+            [
+              81
+            ],
+            [
+              279841
+            ],
+            [
+              81
+            ],
+            [
+              9
+            ],
+            [
+              36
+            ],
+            [
+              11
+            ],
+            [
+              5
+            ],
+            [
+              32041
+            ],
+            [
+              149814
+            ],
+            [
+              346921
+            ],
+            [
+              101
+            ],
+            [
+              13
+            ],
+            [
+              161
+            ],
+            [
+              20768
+            ],
+            [
+              16
+            ],
+            [
+              6889
+            ],
+            [
+              2
+            ],
+            [
+              199
+            ],
+            [
+              17
+            ],
+            [
+              243
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.07529795899972669
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              24649
+            ],
+            [
+              5625
+            ],
+            [
+              999983
+            ],
+            [
+              128
+            ],
+            [
+              289
+            ],
+            [
+              40
+            ],
+            [
+              225803
+            ],
+            [
+              12
+            ],
+            [
+              17
+            ],
+            [
+              37
+            ],
+            [
+              32
+            ],
+            [
+              38809
+            ],
+            [
+              8
+            ],
+            [
+              997
+            ],
+            [
+              35
+            ],
+            [
+              2
+            ],
+            [
+              16
+            ],
+            [
+              121
+            ],
+            [
+              127
+            ],
+            [
+              4
+            ],
+            [
+              49
+            ],
+            [
+              25
+            ],
+            [
+              112906
+            ],
+            [
+              572
+            ],
+            [
+              64
+            ],
+            [
+              15
+            ],
+            [
+              10
+            ],
+            [
+              447
+            ],
+            [
+              3
+            ],
+            [
+              18225
+            ],
+            [
+              9
+            ],
+            [
+              256
+            ],
+            [
+              81
+            ],
+            [
+              27
+            ],
+            [
+              36
+            ],
+            [
+              3
+            ],
+            [
+              11
+            ],
+            [
+              45214
+            ],
+            [
+              24
+            ],
+            [
+              6
+            ],
+            [
+              23
+            ],
+            [
+              5
+            ],
+            [
+              654976
+            ],
+            [
+              289
+            ],
+            [
+              3600
+            ],
+            [
+              542
+            ],
+            [
+              358801
+            ],
+            [
+              72
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.060132041999167996
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              25
+            ],
+            [
+              16351
+            ],
+            [
+              86976
+            ],
+            [
+              4
+            ],
+            [
+              289
+            ],
+            [
+              8
+            ],
+            [
+              83521
+            ],
+            [
+              13456
+            ],
+            [
+              29929
+            ],
+            [
+              4096
+            ],
+            [
+              27
+            ],
+            [
+              103092
+            ],
+            [
+              289
+            ],
+            [
+              16
+            ],
+            [
+              10404
+            ],
+            [
+              1000
+            ],
+            [
+              36
+            ],
+            [
+              3
+            ],
+            [
+              64
+            ],
+            [
+              101
+            ],
+            [
+              127
+            ],
+            [
+              100
+            ],
+            [
+              60
+            ],
+            [
+              35
+            ],
+            [
+              7
+            ],
+            [
+              6
+            ],
+            [
+              121
+            ],
+            [
+              18
+            ],
+            [
+              11
+            ],
+            [
+              340807
+            ],
+            [
+              9
+            ],
+            [
+              37
+            ],
+            [
+              24
+            ],
+            [
+              27295
+            ],
+            [
+              931225
+            ],
+            [
+              10
+            ],
+            [
+              21
+            ],
+            [
+              29
+            ],
+            [
+              97
+            ],
+            [
+              5
+            ],
+            [
+              952576
+            ],
+            [
+              997
+            ],
+            [
+              32
+            ],
+            [
+              231361
+            ],
+            [
+              32003
+            ],
+            [
+              1089
+            ],
+            [
+              2
+            ],
+            [
+              128
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05972333399768104
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              289
+            ],
+            [
+              922
+            ],
+            [
+              243
+            ],
+            [
+              6
+            ],
+            [
+              50
+            ],
+            [
+              127
+            ],
+            [
+              19
+            ],
+            [
+              8
+            ],
+            [
+              1521
+            ],
+            [
+              1000
+            ],
+            [
+              37
+            ],
+            [
+              4
+            ],
+            [
+              128
+            ],
+            [
+              11
+            ],
+            [
+              103823
+            ],
+            [
+              881721
+            ],
+            [
+              81
+            ],
+            [
+              60
+            ],
+            [
+              24244
+            ],
+            [
+              611
+            ],
+            [
+              27
+            ],
+            [
+              15
+            ],
+            [
+              3
+            ],
+            [
+              16
+            ],
+            [
+              30951
+            ],
+            [
+              29
+            ],
+            [
+              970225
+            ],
+            [
+              256
+            ],
+            [
+              6357
+            ],
+            [
+              14641
+            ],
+            [
+              18
+            ],
+            [
+              50440
+            ],
+            [
+              11556
+            ],
+            [
+              7744
+            ],
+            [
+              27556
+            ],
+            [
+              49
+            ],
+            [
+              15232
+            ],
+            [
+              199
+            ],
+            [
+              21
+            ],
+            [
+              101
+            ],
+            [
+              121
+            ],
+            [
+              10
+            ],
+            [
+              99864
+            ],
+            [
+              40
+            ],
+            [
+              31
+            ],
+            [
+              997
+            ],
+            [
+              272
+            ],
+            [
+              64
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06107370800236822
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              809020
+            ],
+            [
+              49
+            ],
+            [
+              431881
+            ],
+            [
+              8
+            ],
+            [
+              100
+            ],
+            [
+              997
+            ],
+            [
+              35
+            ],
+            [
+              31
+            ],
+            [
+              37
+            ],
+            [
+              9
+            ],
+            [
+              16
+            ],
+            [
+              19677
+            ],
+            [
+              199
+            ],
+            [
+              17716
+            ],
+            [
+              15
+            ],
+            [
+              14935
+            ],
+            [
+              25921
+            ],
+            [
+              73530
+            ],
+            [
+              77
+            ],
+            [
+              200
+            ],
+            [
+              10
+            ],
+            [
+              2
+            ],
+            [
+              29
+            ],
+            [
+              758708
+            ],
+            [
+              23
+            ],
+            [
+              36
+            ],
+            [
+              21
+            ],
+            [
+              358801
+            ],
+            [
+              886947
+            ],
+            [
+              756563
+            ],
+            [
+              40
+            ],
+            [
+              97
+            ],
+            [
+              121
+            ],
+            [
+              60
+            ],
+            [
+              2304
+            ],
+            [
+              27
+            ],
+            [
+              20
+            ],
+            [
+              1000
+            ],
+            [
+              19
+            ],
+            [
+              81
+            ],
+            [
+              11
+            ],
+            [
+              21025
+            ],
+            [
+              12
+            ],
+            [
+              25
+            ],
+            [
+              243
+            ],
+            [
+              169
+            ],
+            [
+              120980
+            ],
+            [
+              32
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.07422554100048728
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              3
+            ],
+            [
+              27
+            ],
+            [
+              6
+            ],
+            [
+              127
+            ],
+            [
+              343
+            ],
+            [
+              624062
+            ],
+            [
+              100
+            ],
+            [
+              36
+            ],
+            [
+              804185
+            ],
+            [
+              1000
+            ],
+            [
+              169
+            ],
+            [
+              9
+            ],
+            [
+              155937
+            ],
+            [
+              4
+            ],
+            [
+              2
+            ],
+            [
+              31
+            ],
+            [
+              101
+            ],
+            [
+              19
+            ],
+            [
+              16
+            ],
+            [
+              40
+            ],
+            [
+              47031
+            ],
+            [
+              8
+            ],
+            [
+              833864
+            ],
+            [
+              25
+            ],
+            [
+              370
+            ],
+            [
+              60
+            ],
+            [
+              25
+            ],
+            [
+              7225
+            ],
+            [
+              289
+            ],
+            [
+              199
+            ],
+            [
+              169
+            ],
+            [
+              8281
+            ],
+            [
+              21
+            ],
+            [
+              49
+            ],
+            [
+              18
+            ],
+            [
+              49761
+            ],
+            [
+              34990
+            ],
+            [
+              157609
+            ],
+            [
+              12
+            ],
+            [
+              325
+            ],
+            [
+              962361
+            ],
+            [
+              37
+            ],
+            [
+              999983
+            ],
+            [
+              23
+            ],
+            [
+              31
+            ],
+            [
+              20
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06849191699802759
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              169
+            ],
+            [
+              17
+            ],
+            [
+              26631
+            ],
+            [
+              997
+            ],
+            [
+              100
+            ],
+            [
+              36
+            ],
+            [
+              289
+            ],
+            [
+              766
+            ],
+            [
+              31
+            ],
+            [
+              7
+            ],
+            [
+              24
+            ],
+            [
+              965331
+            ],
+            [
+              97
+            ],
+            [
+              77
+            ],
+            [
+              32
+            ],
+            [
+              9
+            ],
+            [
+              12100
+            ],
+            [
+              161025
+            ],
+            [
+              676
+            ],
+            [
+              1000
+            ],
+            [
+              50
+            ],
+            [
+              364816
+            ],
+            [
+              127
+            ],
+            [
+              11
+            ],
+            [
+              3
+            ],
+            [
+              21
+            ],
+            [
+              999983
+            ],
+            [
+              673299
+            ],
+            [
+              6
+            ],
+            [
+              35
+            ],
+            [
+              5625
+            ],
+            [
+              16
+            ],
+            [
+              17424
+            ],
+            [
+              25
+            ],
+            [
+              81
+            ],
+            [
+              307350
+            ],
+            [
+              18
+            ],
+            [
+              19
+            ],
+            [
+              12
+            ],
+            [
+              199
+            ],
+            [
+              40
+            ],
+            [
+              82944
+            ],
+            [
+              10
+            ],
+            [
+              29
+            ],
+            [
+              5
+            ],
+            [
+              121
+            ],
+            [
+              27
+            ],
+            [
+              23
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06393554199894425
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        3
+      ],
+      [
+        7
+      ],
+      [
+        10
+      ],
+      [
+        100
+      ],
+      [
+        49
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "c4be44c6b920b35f2acd549661893bff6d66ae94581f2621b5a3905443e72c6e",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "75e2e3fa7f44f82144adb355d2f721546d85774815207632633e6195daba7b15",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "732453de907039fb4bba3d0e2c86d8fd611f19c97dd4d6e94a8cf805e303c7e4",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "219a386a3637342a311194f43164362093203313388c84763b1380d6a0a41a3f",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

@@ -1,0 +1,763 @@
+{
+  "operation_id": "construction/HumanEval/141/1/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/141",
+    "prompt": "\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n",
+    "official_prompt": "\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n",
+    "entry_point": "file_name_check",
+    "contract": "\n    assert isinstance(file_name, str), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "file_name",
+        "types": [
+          "str"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": null
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      "example.txt"
+    ],
+    "common_observations": [
+      {
+        "args": [
+          "example.txt"
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.051248000003397465
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "str",
+            "value": "Yes"
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05296204199839849
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "No"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.0522800839971751
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "none",
+              "value": null
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.05321508400083985
+          },
+          {
+            "status": "unsupported",
+            "reason": "unsupported_output_type",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.054058916997746564
+          },
+          {
+            "status": "exception",
+            "error_type": "NameError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.05266000000119675
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "mismatch",
+          "UNKNOWN",
+          "mismatch"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "Yes",
+            "candidate": "No",
+            "reason": "value"
+          },
+          {
+            "path": [
+              "type"
+            ],
+            "reference": "str",
+            "candidate": "none",
+            "reason": "value"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "Yes"
+            },
+            "candidate": null,
+            "reason": "type"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "Yes"
+            },
+            "candidate": null,
+            "reason": "type"
+          }
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    cases = [\\n        [\\\"example.txt\\\"],\\n        [\\\"1example.dll\\\"],\\n        [\\\"s1sdf3.asd\\\"],\\n        [\\\"K.dll\\\"],\\n        [\\\"MY16FILE3.exe\\\"],\\n        [\\\"His12FILE94.exe\\\"],\\n        [\\\"_Y.txt\\\"],\\n        [\\\"?aREYA.exe\\\"],\\n        [\\\"/this_is_valid.dll\\\"],\\n        [\\\"this_is_valid.wow\\\"],\\n        [\\\"this_is_valid.txt\\\"],\\n        [\\\"this_is_valid.txtexe\\\"],\\n        [\\\"#this2_i4s_5valid.ten\\\"],\\n        [\\\"@this1_is6_valid.exe\\\"],\\n        [\\\"this_is_12valid.6exe4.txt\\\"],\\n        [\\\"all.exe.txt\\\"],\\n        [\\\"a.txt\\\"],\\n        [\\\"A.exe\\\"],\\n        [\\\"z.dll\\\"],\\n        [\\\"abc123.txt\\\"],\\n        [\\\"abc123.exe\\\"],\\n        [\\\"abc123.dll\\\"],\\n        [\\\"abc1234.txt\\\"],\\n        [\\\"abc.123txt\\\"],\\n        [\\\"abc.txt.exe\\\"],\\n        [\\\".txt\\\"],\\n        [\\\"abc.\\\"],\\n        [\\\"abc\\\"],\\n        [\\\"\\\"],\\n        [\\\".\\\"],\\n        [\\\"a..txt\\\"],\\n        [\\\"a.txt.\\\"],\\n        [\\\"a..\\\"],\\n        [\\\"1.txt\\\"],\\n        [\\\"_a.txt\\\"],\\n        [\\\"-a.txt\\\"],\\n        [\\\" a.txt\\\"],\\n        [\\\"é.txt\\\"],\\n        [\\\"中.txt\\\"],\\n        [\\\"a.TXT\\\"],\\n        [\\\"a.Exe\\\"],\\n        [\\\"a.DLL\\\"],\\n        [\\\"a.jpeg\\\"],\\n        [\\\"a.tx\\\"],\\n        [\\\"a.txt1\\\"],\\n        [\\\"a1b2c3.txt\\\"],\\n        [\\\"a1b2c3d4.txt\\\"],\\n        [\\\"a-1_b2.txt\\\"],\\n        [\\\"a-1_b2_c3.dll\\\"],\\n        [\\\"a/b.txt\\\"],\\n        [\\\"a\\\\\\\\b.exe\\\"],\\n        [\\\"a space.dll\\\"],\\n        [\\\"abc\\\\n.txt\\\"],\\n    ]\\n    letters = \\\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\\\"\\n    tail_chars = \\\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_- /\\\"\\n    extensions = [\\\"txt\\\", \\\"exe\\\", \\\"dll\\\"]\\n    for _ in range(35):\\n        first = rng.choice(letters)\\n        tail = \\\"\\\".join(rng.choice(tail_chars) for _ in range(rng.randrange(0, 9)))\\n        ext = rng.choice(extensions)\\n        cases.append([first + tail + \\\".\\\" + ext])\\n    for _ in range(25):\\n        first = rng.choice(letters)\\n        tail = \\\"\\\".join(rng.choice(tail_chars) for _ in range(rng.randrange(0, 7)))\\n        digits = \\\"\\\".join(rng.choice(\\\"0123456789\\\") for _ in range(rng.randrange(4, 7)))\\n        middle = tail + digits\\n        ext = rng.choice(extensions + [\\\"txtx\\\", \\\"EXE\\\", \\\"\\\", \\\"pdf\\\"])\\n        cases.append([first + middle + \\\".\\\" + ext])\\n    for _ in range(20):\\n        prefix = \\\"\\\".join(rng.choice(tail_chars) for _ in range(rng.randrange(0, 8)))\\n        suffix = rng.choice(extensions + [\\\"txt.exe\\\", \\\"\\\", \\\"TXT\\\", \\\"bin\\\"])\\n        cases.append([prefix + \\\".\\\" + suffix])\\n    rng.shuffle(cases)\\n    return cases[:100]\",\"strategy_description\":\"Generate a deterministic mixture of specification-valid filenames, boundary cases, malformed dot structures, invalid prefixes, digit-count thresholds, extension variations, punctuation, whitespace, and non-ASCII starters. Each output is a one-argument positional input list.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1423,
+            "sha256": "a148315e597abeb30748bf9fc683ef933958801f9f93bd5db2de7391bfca1fd6",
+            "preview": "[[\"?aREYA.exe\"],[\"SOK3a.txt\"],[\"k-.txt\"],[\"rpsz.dll\"],[\"all.exe.txt\"],[\"-a.txt\"],[\"EsW7t11930.dll\"],[\"a1b2c3.txt\"],[\"a-1_b2.txt\"],[\"IOTavou79870.exe\"],[\"abc123.dll\"],[\"E0d2x295061.txt\"],[\"NI4vwEn.exe\"],[\"abc123.exe\"],[\"JItu.dll\"],[\"uqoi531A.exe\"],[\"cTzbs.t"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1446,
+            "sha256": "056fab0140eeb4c1c9eaf909c188fb7d8355432a3021bd31d739fd7b903b3233",
+            "preview": "[[\"a.jpeg\"],[\"hBGZ.exe\"],[\"UECXZX.txt\"],[\"Bril6rS.exe\"],[\"w.dll\"],[\"gksCru.dll\"],[\"_a.txt\"],[\"abc\\n.txt\"],[\"L623401.exe\"],[\"MY16FILE3.exe\"],[\"Ba.exe\"],[\"u.bin\"],[\"K.dll\"],[\"1.exe\"],[\"1.txt\"],[\"vE4.exe\"],[\"ne7d0.TXT\"],[\"ThyM1b6524.\"],[\"n2734831.\"],[\"s1sdf3."
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1422,
+            "sha256": "014362f5ce482bd8574197c774a4dab0bb77f95a37ece70762068e624cbbdf5a",
+            "preview": "[[\"abc1234.txt\"],[\"N.\"],[\"rsy.txt\"],[\"E6g2z.exe\"],[\"U Gl.exe\"],[\"akS.txt\"],[\"kfztIdsb-.dll\"],[\"SAC/.exe\"],[\"JfrMVi.txt\"],[\"abc123.dll\"],[\".exe\"],[\"DiUtp.txt\"],[\"abc.txt.exe\"],[\"Zw2A.txt\"],[\"ut10022.txt\"],[\"0NDhb.TXT\"],[\"z1965.dll\"],[\"1example.dll\"],[\"a/b.t"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1476,
+            "sha256": "1e2f0ec3ed809bc67bbbcc24b4110492602cf548b4b329961be309034b177e23",
+            "preview": "[[\"d.dll\"],[\"lYqyPQO0.dll\"],[\"cS_wooNGP.dll\"],[\".dll\"],[\"W.dll\"],[\"_a.txt\"],[\".txt\"],[\"a.Exe\"],[\"3Q.exe\"],[\"abc\\n.txt\"],[\"a1b2c3.txt\"],[\"1.txt\"],[\"_Y.txt\"],[\"HDmZo84422.txt\"],[\"sZ0035.txt\"],[\"\\u4e2d.txt\"],[\"n.exe\"],[\"s1sdf3.asd\"],[\"all.exe.txt\"],[\"axpl.txt"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1429,
+            "sha256": "c1fbc79ae64ecd14a12d9b961f2e32e036e70c333eb33e7db526f39db974f118",
+            "preview": "[[\"abc123.exe\"],[\"n/943711.EXE\"],[\"XZdOi.dll\"],[\"n.dll\"],[\"f8FI7.txt\"],[\"k.exe\"],[\"X9c6is.exe\"],[\"SX.\"],[\"eFjkm.txt\"],[\"kf.dll\"],[\"Rd/01624.\"],[\"eX_Vv.bin\"],[\"this_is_12valid.6exe4.txt\"],[\"K.dll\"],[\"a..txt\"],[\"Q8pz10767.pdf\"],[\"y.exe\"],[\"ka126983.txt\"],[\"k"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1468,
+            "sha256": "2080534544ee375001fefeafac58e433e30049b853899984540d0a191bdfaec9",
+            "preview": "[[\"#this2_i4s_5valid.ten\"],[\"abc\"],[\"oz-r0o.txt\"],[\"T5.dll\"],[\"IeHIM5.txt\"],[\"His12FILE94.exe\"],[\"?aREYA.exe\"],[\"this_is_valid.wow\"],[\"all.exe.txt\"],[\"XiZ/mfl6165.txt\"],[\"s1sdf3.asd\"],[\"a..txt\"],[\".txt\"],[\".TXT\"],[\"qo8AM2978.exe\"],[\"x.txt.exe\"],[\"WlHZw2.dl"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1485,
+            "sha256": "19b4f4571213b1f3fb62e673d76ecf6dc99380801de0dc93ceeeabf1e9ad6c67",
+            "preview": "[[\"K/e6MOz.exe\"],[\"IJ547971.pdf\"],[\"this_is_12valid.6exe4.txt\"],[\"#this2_i4s_5valid.ten\"],[\"u4Wrupb.exe\"],[\"J0X.exe\"],[\"abc123.dll\"],[\"FclyC11744.EXE\"],[\"abc\\n.txt\"],[\"mUE6aSk.TXT\"],[\"DWjKM8087.exe\"],[\"\\u4e2d.txt\"],[\"Am.dll\"],[\"abc\"],[\"i.txt\"],[\"aEhU750650"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1422,
+            "sha256": "b7d989f9e8035dd68fec6f775f4aaf26e7f22f769f0100190601bd515905f3ef",
+            "preview": "[[\"abc.123txt\"],[\"a.jpeg\"],[\"K.dll\"],[\"KbNVyfAS.dll\"],[\"ec.\"],[\"Ku9365.EXE\"],[\"abc.\"],[\"mCbh26378.EXE\"],[\"a1b2c3d4.txt\"],[\"a\\\\b.exe\"],[\"abc123.txt\"],[\"vbbI286184.\"],[\".\"],[\"KiuJpCbA.exe\"],[\"a space.dll\"],[\"U760929.txtx\"],[\"a1b2c3.txt\"],[\"hzWcb.txt\"],[\"Y.tx"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1423,
+            "sha256": "a148315e597abeb30748bf9fc683ef933958801f9f93bd5db2de7391bfca1fd6",
+            "preview": "[[\"?aREYA.exe\"],[\"SOK3a.txt\"],[\"k-.txt\"],[\"rpsz.dll\"],[\"all.exe.txt\"],[\"-a.txt\"],[\"EsW7t11930.dll\"],[\"a1b2c3.txt\"],[\"a-1_b2.txt\"],[\"IOTavou79870.exe\"],[\"abc123.dll\"],[\"E0d2x295061.txt\"],[\"NI4vwEn.exe\"],[\"abc123.exe\"],[\"JItu.dll\"],[\"uqoi531A.exe\"],[\"cTzbs.t"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.047317124997789506
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1446,
+            "sha256": "056fab0140eeb4c1c9eaf909c188fb7d8355432a3021bd31d739fd7b903b3233",
+            "preview": "[[\"a.jpeg\"],[\"hBGZ.exe\"],[\"UECXZX.txt\"],[\"Bril6rS.exe\"],[\"w.dll\"],[\"gksCru.dll\"],[\"_a.txt\"],[\"abc\\n.txt\"],[\"L623401.exe\"],[\"MY16FILE3.exe\"],[\"Ba.exe\"],[\"u.bin\"],[\"K.dll\"],[\"1.exe\"],[\"1.txt\"],[\"vE4.exe\"],[\"ne7d0.TXT\"],[\"ThyM1b6524.\"],[\"n2734831.\"],[\"s1sdf3."
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.046875542000634596
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1422,
+            "sha256": "014362f5ce482bd8574197c774a4dab0bb77f95a37ece70762068e624cbbdf5a",
+            "preview": "[[\"abc1234.txt\"],[\"N.\"],[\"rsy.txt\"],[\"E6g2z.exe\"],[\"U Gl.exe\"],[\"akS.txt\"],[\"kfztIdsb-.dll\"],[\"SAC/.exe\"],[\"JfrMVi.txt\"],[\"abc123.dll\"],[\".exe\"],[\"DiUtp.txt\"],[\"abc.txt.exe\"],[\"Zw2A.txt\"],[\"ut10022.txt\"],[\"0NDhb.TXT\"],[\"z1965.dll\"],[\"1example.dll\"],[\"a/b.t"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04865770899777999
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1476,
+            "sha256": "1e2f0ec3ed809bc67bbbcc24b4110492602cf548b4b329961be309034b177e23",
+            "preview": "[[\"d.dll\"],[\"lYqyPQO0.dll\"],[\"cS_wooNGP.dll\"],[\".dll\"],[\"W.dll\"],[\"_a.txt\"],[\".txt\"],[\"a.Exe\"],[\"3Q.exe\"],[\"abc\\n.txt\"],[\"a1b2c3.txt\"],[\"1.txt\"],[\"_Y.txt\"],[\"HDmZo84422.txt\"],[\"sZ0035.txt\"],[\"\\u4e2d.txt\"],[\"n.exe\"],[\"s1sdf3.asd\"],[\"all.exe.txt\"],[\"axpl.txt"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04787941700487863
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1429,
+            "sha256": "c1fbc79ae64ecd14a12d9b961f2e32e036e70c333eb33e7db526f39db974f118",
+            "preview": "[[\"abc123.exe\"],[\"n/943711.EXE\"],[\"XZdOi.dll\"],[\"n.dll\"],[\"f8FI7.txt\"],[\"k.exe\"],[\"X9c6is.exe\"],[\"SX.\"],[\"eFjkm.txt\"],[\"kf.dll\"],[\"Rd/01624.\"],[\"eX_Vv.bin\"],[\"this_is_12valid.6exe4.txt\"],[\"K.dll\"],[\"a..txt\"],[\"Q8pz10767.pdf\"],[\"y.exe\"],[\"ka126983.txt\"],[\"k"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04731750000064494
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1468,
+            "sha256": "2080534544ee375001fefeafac58e433e30049b853899984540d0a191bdfaec9",
+            "preview": "[[\"#this2_i4s_5valid.ten\"],[\"abc\"],[\"oz-r0o.txt\"],[\"T5.dll\"],[\"IeHIM5.txt\"],[\"His12FILE94.exe\"],[\"?aREYA.exe\"],[\"this_is_valid.wow\"],[\"all.exe.txt\"],[\"XiZ/mfl6165.txt\"],[\"s1sdf3.asd\"],[\"a..txt\"],[\".txt\"],[\".TXT\"],[\"qo8AM2978.exe\"],[\"x.txt.exe\"],[\"WlHZw2.dl"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.047127083998930175
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1485,
+            "sha256": "19b4f4571213b1f3fb62e673d76ecf6dc99380801de0dc93ceeeabf1e9ad6c67",
+            "preview": "[[\"K/e6MOz.exe\"],[\"IJ547971.pdf\"],[\"this_is_12valid.6exe4.txt\"],[\"#this2_i4s_5valid.ten\"],[\"u4Wrupb.exe\"],[\"J0X.exe\"],[\"abc123.dll\"],[\"FclyC11744.EXE\"],[\"abc\\n.txt\"],[\"mUE6aSk.TXT\"],[\"DWjKM8087.exe\"],[\"\\u4e2d.txt\"],[\"Am.dll\"],[\"abc\"],[\"i.txt\"],[\"aEhU750650"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04737050000403542
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 1422,
+            "sha256": "b7d989f9e8035dd68fec6f775f4aaf26e7f22f769f0100190601bd515905f3ef",
+            "preview": "[[\"abc.123txt\"],[\"a.jpeg\"],[\"K.dll\"],[\"KbNVyfAS.dll\"],[\"ec.\"],[\"Ku9365.EXE\"],[\"abc.\"],[\"mCbh26378.EXE\"],[\"a1b2c3d4.txt\"],[\"a\\\\b.exe\"],[\"abc123.txt\"],[\"vbbI286184.\"],[\".\"],[\"KiuJpCbA.exe\"],[\"a space.dll\"],[\"U760929.txtx\"],[\"a1b2c3.txt\"],[\"hzWcb.txt\"],[\"Y.tx"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.0470722080062842
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        "example.txt"
+      ],
+      [
+        "1example.dll"
+      ],
+      [
+        "s1sdf3.asd"
+      ],
+      [
+        "K.dll"
+      ],
+      [
+        "MY16FILE3.exe"
+      ],
+      [
+        "His12FILE94.exe"
+      ],
+      [
+        "_Y.txt"
+      ],
+      [
+        "?aREYA.exe"
+      ],
+      [
+        "/this_is_valid.dll"
+      ],
+      [
+        "this_is_valid.wow"
+      ],
+      [
+        "this_is_valid.txt"
+      ],
+      [
+        "this_is_valid.txtexe"
+      ],
+      [
+        "#this2_i4s_5valid.ten"
+      ],
+      [
+        "@this1_is6_valid.exe"
+      ],
+      [
+        "this_is_12valid.6exe4.txt"
+      ],
+      [
+        "all.exe.txt"
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "bae1238d92d9c59469187779edaa290a38549e02183a230c50bc0b48c3f607f2",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "c9001ced7222d0298d5e6ab01ec6b2bf72a867f8370e2915e049e6ac7dedf74e",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "1f1d75badf3f79822fe92ff21672311e787ded8ca0c9aab0c8ced90fd1193714",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "3f7a340a0875caaaadf4f5f03fc8cb83a66ff924edc852ab90f72c0f1ca168f3",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

@@ -1,0 +1,1420 @@
+{
+  "operation_id": "paired-construction/HumanEval/86/1/A/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/86",
+    "prompt": "\ndef anti_shuffle(s):\n    \"\"\"\n    Write a function that takes a string and returns an ordered version of it.\n    Ordered version of string, is a string where all words (separated by space)\n    are replaced by a new word where all the characters arranged in\n    ascending order based on ascii value.\n    Note: You should keep the order of words and blank spaces in the sentence.\n\n    For example:\n    anti_shuffle('Hi') returns 'Hi'\n    anti_shuffle('hello') returns 'ehllo'\n    anti_shuffle('Hello World!!!') returns 'Hello !!!Wdlor'\n    \"\"\"\n",
+    "official_prompt": "\ndef anti_shuffle(s):\n    \"\"\"\n    Write a function that takes a string and returns an ordered version of it.\n    Ordered version of string, is a string where all words (separated by space)\n    are replaced by a new word where all the characters arranged in\n    ascending order based on ascii value.\n    Note: You should keep the order of words and blank spaces in the sentence.\n\n    For example:\n    anti_shuffle('Hi') returns 'Hi'\n    anti_shuffle('hello') returns 'ehllo'\n    anti_shuffle('Hello World!!!') returns 'Hello !!!Wdlor'\n    \"\"\"\n",
+    "entry_point": "anti_shuffle",
+    "contract": "\n    assert type(s) == str, \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "s",
+        "types": [
+          "str"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": null
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      "hello"
+    ],
+    "common_observations": [
+      {
+        "args": [
+          "hello"
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.08009620899974834
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "str",
+            "value": "ehllo"
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.09339741700387094
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "hello"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.10723495799902594
+          },
+          {
+            "status": "exception",
+            "error_type": "ValueError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.07848433400067734
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "ehllo"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08118045900482684
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "ehllo"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.07213933399907546
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "mismatch",
+          "match",
+          "match"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "ehllo",
+            "candidate": "hello",
+            "reason": "value"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "ehllo"
+            },
+            "candidate": null,
+            "reason": "type"
+          },
+          null,
+          null
+        ]
+      }
+    ],
+    "trusted_edit_menu": {
+      "numeric_leaf_change": "Change exactly one numeric leaf at edit_path; every other input position is identical.",
+      "sequence_permutation": "Reorder the list selected by edit_path, preserving its exact typed multiset.",
+      "sequence_single_insert_delete": "Insert/delete one list element at edit_path; all other input positions identical.",
+      "string_character_edit": "Insert/delete/substitute exactly one character in the string at edit_path.",
+      "string_rearrangement": "Reorder characters, preserving length and character multiset.",
+      "balanced_parenthesis_redistribution": "Replace the selected balanced parentheses/space string with a different balanced normalized structure having the same pair count."
+    },
+    "preserved_feature_menu": [
+      "length",
+      "sum",
+      "multiset",
+      "abs_multiset",
+      "character_multiset",
+      "paren_pairs",
+      "group_count",
+      "normalized_parens",
+      "parent_length",
+      "unchanged_context"
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef phi(args):\\n    s = args[0]\\n    for i in range(len(s) - 1):\\n        if s[i] > s[i + 1]:\\n            return True\\n    return False\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    n = 3 + rng.randrange(6)\\n    chars = [str(rng.randrange(10)) for _ in range(n)]\\n    if all(c == chars[0] for c in chars):\\n        chars[1] = str((int(chars[0]) + 1) % 10)\\n    off = ''.join(sorted(chars))\\n    on_chars = list(off)\\n    if on_chars[0] == on_chars[-1]:\\n        on_chars[1] = str((int(on_chars[0]) + 1) % 10)\\n        off = ''.join(sorted(on_chars))\\n        on_chars = list(off)\\n    on_chars[0], on_chars[-1] = on_chars[-1], on_chars[0]\\n    on = ''.join(on_chars)\\n    return ([on], [off])\\n\\ndef preserved(args):\\n    s = args[0]\\n    return {\\\"length\\\": len(s), \\\"character_multiset\\\": ''.join(sorted(s))}\\n\\ndef edit(on_args, off_args):\\n    on = on_args[0]\\n    off = off_args[0]\\n    return on != off and len(on) == len(off) and sorted(on) == sorted(off)\\n\",\"condition_description\":\"The selected string contains an adjacent character inversion, meaning it is not already in ascending character order.\",\"edit_description\":\"Rearrange the characters of the sole string argument into ascending order while preserving its length and character multiset.\",\"edit_path\":[0],\"preserved_description\":\"The string length and sorted character multiset are unchanged by the edit.\",\"edit_rule\":\"string_rearrangement\",\"preserved_features\":[\"length\",\"character_multiset\"]}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": [
+            "6124450"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.046760666999034584
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "0124456"
+            },
+            "wall_seconds": 0.04752599999483209
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "6124450"
+              },
+              "wall_seconds": 0.05229033400246408
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "6124450"
+              },
+              "wall_seconds": 0.0542929169969284
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0124456"
+              },
+              "wall_seconds": 0.05516004100354621
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0124456"
+              },
+              "wall_seconds": 0.07347441699675983
+            }
+          ],
+          "outcomes": [
+            "mismatch",
+            "mismatch",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "0124456",
+              "candidate": "6124450",
+              "reason": "value"
+            },
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "0124456",
+              "candidate": "6124450",
+              "reason": "value"
+            },
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            "0124456"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.04724354100471828
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "0124456"
+            },
+            "wall_seconds": 0.046493041001667734
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0124456"
+              },
+              "wall_seconds": 0.05173666699556634
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0124456"
+              },
+              "wall_seconds": 0.05294566600059625
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0124456"
+              },
+              "wall_seconds": 0.053437374997884035
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0124456"
+              },
+              "wall_seconds": 0.07855687499977648
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            "95992"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.04667008300020825
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "25999"
+            },
+            "wall_seconds": 0.047522458000457846
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "95992"
+              },
+              "wall_seconds": 0.051176624998333864
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "95992"
+              },
+              "wall_seconds": 0.05544462500256486
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "25999"
+              },
+              "wall_seconds": 0.05222604199661873
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "25999"
+              },
+              "wall_seconds": 0.07502941599523183
+            }
+          ],
+          "outcomes": [
+            "mismatch",
+            "mismatch",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "25999",
+              "candidate": "95992",
+              "reason": "value"
+            },
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "25999",
+              "candidate": "95992",
+              "reason": "value"
+            },
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            "25999"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.049508500000229105
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "25999"
+            },
+            "wall_seconds": 0.04695016700134147
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "25999"
+              },
+              "wall_seconds": 0.05015425000601681
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "25999"
+              },
+              "wall_seconds": 0.05278633399575483
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "25999"
+              },
+              "wall_seconds": 0.0522437079998781
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "25999"
+              },
+              "wall_seconds": 0.07291424999857554
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            "701220"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.04766849999577971
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "001227"
+            },
+            "wall_seconds": 0.04877695799950743
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "701220"
+              },
+              "wall_seconds": 0.05035816600138787
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "701220"
+              },
+              "wall_seconds": 0.05138937500305474
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "001227"
+              },
+              "wall_seconds": 0.05186075000528945
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "001227"
+              },
+              "wall_seconds": 0.07984033299726434
+            }
+          ],
+          "outcomes": [
+            "mismatch",
+            "mismatch",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "001227",
+              "candidate": "701220",
+              "reason": "value"
+            },
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "001227",
+              "candidate": "701220",
+              "reason": "value"
+            },
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            "001227"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.046846208002534695
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "001227"
+            },
+            "wall_seconds": 0.05281462499988265
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "001227"
+              },
+              "wall_seconds": 0.05159024999738904
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "001227"
+              },
+              "wall_seconds": 0.052358665998326614
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "001227"
+              },
+              "wall_seconds": 0.05504470800224226
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "001227"
+              },
+              "wall_seconds": 0.09581429099489469
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            "6022440"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.047162250004475936
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "0022446"
+            },
+            "wall_seconds": 0.05214808299933793
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "6022440"
+              },
+              "wall_seconds": 0.05064154199499171
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "6022440"
+              },
+              "wall_seconds": 0.0514317499983008
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0022446"
+              },
+              "wall_seconds": 0.05406049999874085
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0022446"
+              },
+              "wall_seconds": 0.08155129200167721
+            }
+          ],
+          "outcomes": [
+            "mismatch",
+            "mismatch",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "0022446",
+              "candidate": "6022440",
+              "reason": "value"
+            },
+            {
+              "path": [
+                "value"
+              ],
+              "reference": "0022446",
+              "candidate": "6022440",
+              "reason": "value"
+            },
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            "0022446"
+          ],
+          "valid": true,
+          "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+          "contract_status": "ACCEPT",
+          "contract": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "wall_seconds": 0.04700870800297707
+          },
+          "reference": {
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "0022446"
+            },
+            "wall_seconds": 0.05208720899827313
+          },
+          "candidates": [
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0022446"
+              },
+              "wall_seconds": 0.05199704199912958
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0022446"
+              },
+              "wall_seconds": 0.050311374994635116
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0022446"
+              },
+              "wall_seconds": 0.05525758400472114
+            },
+            {
+              "generator_calls": 0,
+              "predicate_calls": 0,
+              "status": "ok",
+              "typed": {
+                "type": "str",
+                "value": "0022446"
+              },
+              "wall_seconds": 0.07994666699960362
+            }
+          ],
+          "outcomes": [
+            "match",
+            "match",
+            "match",
+            "match"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "edit": true,
+          "generator_calls": 1,
+          "host_preserved_properties": {
+            "character_multiset": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "4",
+              "5",
+              "6"
+            ],
+            "length": 7
+          },
+          "independent_edit_check": true,
+          "off": [
+            "0124456"
+          ],
+          "on": [
+            "6124450"
+          ],
+          "phi_off": false,
+          "phi_on": true,
+          "predicate_calls": 5,
+          "preserved_off": {
+            "character_multiset": "0124456",
+            "length": 7
+          },
+          "preserved_on": {
+            "character_multiset": "0124456",
+            "length": 7
+          },
+          "status": "ok",
+          "wall_seconds": 0.04791195799771231
+        },
+        {
+          "edit": true,
+          "generator_calls": 1,
+          "host_preserved_properties": {
+            "character_multiset": [
+              "2",
+              "5",
+              "9",
+              "9",
+              "9"
+            ],
+            "length": 5
+          },
+          "independent_edit_check": true,
+          "off": [
+            "25999"
+          ],
+          "on": [
+            "95992"
+          ],
+          "phi_off": false,
+          "phi_on": true,
+          "predicate_calls": 5,
+          "preserved_off": {
+            "character_multiset": "25999",
+            "length": 5
+          },
+          "preserved_on": {
+            "character_multiset": "25999",
+            "length": 5
+          },
+          "status": "ok",
+          "wall_seconds": 0.047545708002871834
+        },
+        {
+          "edit": true,
+          "generator_calls": 1,
+          "host_preserved_properties": {
+            "character_multiset": [
+              "0",
+              "0",
+              "1",
+              "2",
+              "2",
+              "7"
+            ],
+            "length": 6
+          },
+          "independent_edit_check": true,
+          "off": [
+            "001227"
+          ],
+          "on": [
+            "701220"
+          ],
+          "phi_off": false,
+          "phi_on": true,
+          "predicate_calls": 5,
+          "preserved_off": {
+            "character_multiset": "001227",
+            "length": 6
+          },
+          "preserved_on": {
+            "character_multiset": "001227",
+            "length": 6
+          },
+          "status": "ok",
+          "wall_seconds": 0.046700292004970834
+        },
+        {
+          "edit": true,
+          "generator_calls": 1,
+          "host_preserved_properties": {
+            "character_multiset": [
+              "0",
+              "0",
+              "2",
+              "2",
+              "4",
+              "4",
+              "6"
+            ],
+            "length": 7
+          },
+          "independent_edit_check": true,
+          "off": [
+            "0022446"
+          ],
+          "on": [
+            "6022440"
+          ],
+          "phi_off": false,
+          "phi_on": true,
+          "predicate_calls": 5,
+          "preserved_off": {
+            "character_multiset": "0022446",
+            "length": 7
+          },
+          "preserved_on": {
+            "character_multiset": "0022446",
+            "length": 7
+          },
+          "status": "ok",
+          "wall_seconds": 0.046851874998537824
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures.",
+      "interface_diagnostics": {
+        "version": "paired-interface",
+        "scope": "A-only diagnostics; existing host verdicts unchanged",
+        "pairs": [
+          {
+            "pair_index": 0,
+            "version": "paired-interface",
+            "status": "METADATA_COMPATIBLE_ONLY",
+            "errors": [],
+            "edit_path": [
+              0
+            ],
+            "selected_types": {
+              "on": "str",
+              "off": "str"
+            },
+            "measured_declared_features": {
+              "on": {
+                "length": 7,
+                "character_multiset": [
+                  "0",
+                  "1",
+                  "2",
+                  "4",
+                  "4",
+                  "5",
+                  "6"
+                ]
+              },
+              "off": {
+                "length": 7,
+                "character_multiset": [
+                  "0",
+                  "1",
+                  "2",
+                  "4",
+                  "4",
+                  "5",
+                  "6"
+                ]
+              }
+            },
+            "retention_decision": null,
+            "executions": 0,
+            "not_checked": [
+              "task_shape_or_contract",
+              "phi",
+              "G",
+              "donor_results",
+              "host_retention_thresholds"
+            ],
+            "limitations": "No scalar parity/sign features added; metadata compatibility is not a passing artifact or evidence of improved compliance."
+          },
+          {
+            "pair_index": 1,
+            "version": "paired-interface",
+            "status": "METADATA_COMPATIBLE_ONLY",
+            "errors": [],
+            "edit_path": [
+              0
+            ],
+            "selected_types": {
+              "on": "str",
+              "off": "str"
+            },
+            "measured_declared_features": {
+              "on": {
+                "length": 5,
+                "character_multiset": [
+                  "2",
+                  "5",
+                  "9",
+                  "9",
+                  "9"
+                ]
+              },
+              "off": {
+                "length": 5,
+                "character_multiset": [
+                  "2",
+                  "5",
+                  "9",
+                  "9",
+                  "9"
+                ]
+              }
+            },
+            "retention_decision": null,
+            "executions": 0,
+            "not_checked": [
+              "task_shape_or_contract",
+              "phi",
+              "G",
+              "donor_results",
+              "host_retention_thresholds"
+            ],
+            "limitations": "No scalar parity/sign features added; metadata compatibility is not a passing artifact or evidence of improved compliance."
+          },
+          {
+            "pair_index": 2,
+            "version": "paired-interface",
+            "status": "METADATA_COMPATIBLE_ONLY",
+            "errors": [],
+            "edit_path": [
+              0
+            ],
+            "selected_types": {
+              "on": "str",
+              "off": "str"
+            },
+            "measured_declared_features": {
+              "on": {
+                "length": 6,
+                "character_multiset": [
+                  "0",
+                  "0",
+                  "1",
+                  "2",
+                  "2",
+                  "7"
+                ]
+              },
+              "off": {
+                "length": 6,
+                "character_multiset": [
+                  "0",
+                  "0",
+                  "1",
+                  "2",
+                  "2",
+                  "7"
+                ]
+              }
+            },
+            "retention_decision": null,
+            "executions": 0,
+            "not_checked": [
+              "task_shape_or_contract",
+              "phi",
+              "G",
+              "donor_results",
+              "host_retention_thresholds"
+            ],
+            "limitations": "No scalar parity/sign features added; metadata compatibility is not a passing artifact or evidence of improved compliance."
+          },
+          {
+            "pair_index": 3,
+            "version": "paired-interface",
+            "status": "METADATA_COMPATIBLE_ONLY",
+            "errors": [],
+            "edit_path": [
+              0
+            ],
+            "selected_types": {
+              "on": "str",
+              "off": "str"
+            },
+            "measured_declared_features": {
+              "on": {
+                "length": 7,
+                "character_multiset": [
+                  "0",
+                  "0",
+                  "2",
+                  "2",
+                  "4",
+                  "4",
+                  "6"
+                ]
+              },
+              "off": {
+                "length": 7,
+                "character_multiset": [
+                  "0",
+                  "0",
+                  "2",
+                  "2",
+                  "4",
+                  "4",
+                  "6"
+                ]
+              }
+            },
+            "retention_decision": null,
+            "executions": 0,
+            "not_checked": [
+              "task_shape_or_contract",
+              "phi",
+              "G",
+              "donor_results",
+              "host_retention_thresholds"
+            ],
+            "limitations": "No scalar parity/sign features added; metadata compatibility is not a passing artifact or evidence of improved compliance."
+          }
+        ]
+      }
+    },
+    "method": "A",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"condition_description\": ..., \"edit_description\": ..., \"preserved_description\": ..., \"edit_rule\": ..., \"edit_path\": [integer indices into the positional args and nested lists], \"preserved_features\": [names from the trusted feature menu]}. Define G(seed)->(on_args,off_args), phi(args)->bool, preserved(args)->nonempty dict, edit(on_args,off_args)->bool. All are input-only. Declare a meaningful structural relationship, not a literal witness predicate or constant True placeholder. Both inputs must satisfy shape AND the official contract; phi(on)=True, phi(off)=False. Host checks the selected edit independently and verifies all rest-of-input is unchanged. Declare at least one independently measured input property from the trusted feature menu; the host computes it, so a model-returned constant cannot self-certify preservation. A property such as length may have a fixed value across seeds. Shared A/B initial uses the same G and first four on seeds. Four final on/off pairs: retain donor errors on at least three on-inputs and at most one off-input; at least three distinct on-inputs. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        "Hi"
+      ],
+      [
+        "hello"
+      ],
+      [
+        "number"
+      ],
+      [
+        "abcd"
+      ],
+      [
+        "Hello World!!!"
+      ],
+      [
+        ""
+      ],
+      [
+        "Hi. My name is Mister Robot. How are you?"
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "interface_clarification": {
+      "version": "paired-interface",
+      "scope": "Documentation of existing metadata only. Existing host legality checks, edit relations, comparison, thresholds and B on-only retention remain unchanged.",
+      "output_metadata_schema": {
+        "edit_rule": {
+          "type": "string",
+          "enum": [
+            "numeric_leaf_change",
+            "sequence_permutation",
+            "sequence_single_insert_delete",
+            "string_character_edit",
+            "string_rearrangement",
+            "balanced_parenthesis_redistribution"
+          ],
+          "constraint": "Must equal one enum key exactly; no natural-language sentence, synonym or descriptive suffix."
+        },
+        "edit_description": {
+          "type": "string",
+          "purpose": "Put human-readable explanation of the edit here, not in edit_rule."
+        },
+        "edit_path": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "purpose": "Select one node starting from the positional args list. Every traversal step indexes a plain list; Boolean indices, string indexing and dictionary keys are unsupported."
+        },
+        "preserved_features": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "length",
+              "sum",
+              "multiset",
+              "abs_multiset",
+              "character_multiset",
+              "paren_pairs",
+              "group_count",
+              "normalized_parens",
+              "parent_length",
+              "unchanged_context"
+            ]
+          },
+          "constraint": "Every name must exist for selected nodes on both inputs and its host-measured value must be equal. A declaration does not certify preservation."
+        }
+      },
+      "trusted_edit_keys_with_existing_meanings": {
+        "numeric_leaf_change": "Change exactly one numeric leaf at edit_path; every other input position is identical.",
+        "sequence_permutation": "Reorder the list selected by edit_path, preserving its exact typed multiset.",
+        "sequence_single_insert_delete": "Insert/delete one list element at edit_path; all other input positions identical.",
+        "string_character_edit": "Insert/delete/substitute exactly one character in the string at edit_path.",
+        "string_rearrangement": "Reorder characters, preserving length and character multiset.",
+        "balanced_parenthesis_redistribution": "Replace the selected balanced parentheses/space string with a different balanced normalized structure having the same pair count."
+      },
+      "feature_scope": {
+        "length": {
+          "scope": "selected",
+          "types": [
+            "list",
+            "str"
+          ],
+          "definition": "Length of exactly args[edit_path], not its parent."
+        },
+        "sum": {
+          "scope": "selected",
+          "types": [
+            "list_of_int_or_float_excluding_bool"
+          ],
+          "definition": "Sum of selected numeric list; empty list gives0. Not the sum of the containing list when selected is a scalar."
+        },
+        "multiset": {
+          "scope": "selected",
+          "types": [
+            "list"
+          ],
+          "definition": "Exact typed multiset of selected list elements, recursively preserving int/float and list/dict distinctions."
+        },
+        "abs_multiset": {
+          "scope": "selected",
+          "types": [
+            "list_of_int_or_float_excluding_bool"
+          ],
+          "definition": "Sorted absolute values of selected numeric list, retaining exact typed value comparison; empty list is supported."
+        },
+        "character_multiset": {
+          "scope": "selected",
+          "types": [
+            "str"
+          ],
+          "definition": "Sorted characters of selected string, including ASCII spaces."
+        },
+        "paren_pairs": {
+          "scope": "selected",
+          "types": [
+            "balanced_parentheses_and_ASCII_spaces_string"
+          ],
+          "definition": "Pair count after removing ASCII spaces; remaining characters must be balanced parentheses. Empty normalized string yields0."
+        },
+        "group_count": {
+          "scope": "selected",
+          "types": [
+            "balanced_parentheses_and_ASCII_spaces_string"
+          ],
+          "definition": "Number of returns to depth0 in the balanced string after removing ASCII spaces. Empty normalized string yields0."
+        },
+        "normalized_parens": {
+          "scope": "selected",
+          "types": [
+            "balanced_parentheses_and_ASCII_spaces_string"
+          ],
+          "definition": "The full balanced parentheses string after removing ASCII spaces; declaring it requires identical normalized structure."
+        },
+        "parent_length": {
+          "scope": "parent_at_edit_path_without_last_index",
+          "types": [
+            "list"
+          ],
+          "definition": "Length of args reached by edit_path[:-1]; with path[0,1], length of args[0]. With path[0], positional argument count."
+        },
+        "unchanged_context": {
+          "scope": "whole_positional_args_with_selected_hole",
+          "types": [
+            "plain_positional_args_list_with_valid_path"
+          ],
+          "definition": "Entire args with only the selected node replaced by the fixed host hole marker; everything outside selected must remain identical under typed comparison."
+        }
+      },
+      "numeric_leaf_interface_example": {
+        "on_args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "off_args": [
+          [
+            1,
+            3
+          ]
+        ],
+        "edit_path": [
+          0,
+          1
+        ],
+        "selected_on": 2,
+        "selected_off": 3,
+        "edit_rule": "numeric_leaf_change",
+        "edit_description": "Replace the second numeric element of the first argument.",
+        "preserved_features": [
+          "parent_length"
+        ],
+        "measured_parent_length_on": 2,
+        "measured_parent_length_off": 2,
+        "warning": "Pure interface illustration only: length is unavailable on these scalar selected nodes. This example asserts no task legality, phi relationship, donor error or retention success."
+      },
+      "B_note": "B remains on-only: this explanatory schema does not add an off/edit/preserved execution or retention gate.",
+      "scalar_root_limit": "With edit_path=[0], parent_length is positional argument count; with a single positional argument unchanged_context is only the fixed hole. Neither establishes a substantive scalar invariant.",
+      "limitations": "No existing scalar parity/sign feature is added. Available features may be insufficient for some tasks or meaningful invariants. This documentation does not establish full164 coverage or improved model compliance."
+    },
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "d2c82a0e986e64d8c65a45ca99ff349c59096f39b19f1a560ae7713ab77e0bac",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "7e8cd4a4b86423c8b2d4d4c17fdbe314c3e72da287ba671f212662a69cd8cc3a",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "530e96a64081175e0c3689580e477358c8a2d2d547247506cea05fcaf5e6930f",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "985778e680ab87ac5eb0ea2d4cb4c30382f75e882579beb0f681c826a0db8a80",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

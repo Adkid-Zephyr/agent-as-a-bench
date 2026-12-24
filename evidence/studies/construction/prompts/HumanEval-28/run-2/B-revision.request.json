@@ -1,0 +1,1000 @@
+{
+  "operation_id": "paired-construction/HumanEval/28/2/B/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/28",
+    "prompt": "from typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n",
+    "official_prompt": "from typing import List\n\n\ndef concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n",
+    "entry_point": "concatenate",
+    "contract": "\n    assert all(isinstance(s, str) for s in strings), \"invalid inputs\" # $_CONTRACT_$\n    assert isinstance(strings, list), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "strings",
+        "types": [
+          "list"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": "List[str]"
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      [
+        "x",
+        "y",
+        "z"
+      ]
+    ],
+    "common_observations": [
+      {
+        "args": [
+          [
+            "x",
+            "y",
+            "z"
+          ]
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06172874999901978
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "str",
+            "value": "xyz"
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.061062415999913355
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "xyyz"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06272712500140187
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "xyz"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.061834125001041684
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "xyz"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06392358299854095
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "xyz"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.07064737499968032
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "match",
+          "match",
+          "match"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "xyz",
+            "candidate": "xyyz",
+            "reason": "value"
+          },
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "trusted_edit_menu": {
+      "numeric_leaf_change": "Change exactly one numeric leaf at edit_path; every other input position is identical.",
+      "sequence_permutation": "Reorder the list selected by edit_path, preserving its exact typed multiset.",
+      "sequence_single_insert_delete": "Insert/delete one list element at edit_path; all other input positions identical.",
+      "string_character_edit": "Insert/delete/substitute exactly one character in the string at edit_path.",
+      "string_rearrangement": "Reorder characters, preserving length and character multiset.",
+      "balanced_parenthesis_redistribution": "Replace the selected balanced parentheses/space string with a different balanced normalized structure having the same pair count."
+    },
+    "preserved_feature_menu": [
+      "length",
+      "sum",
+      "multiset",
+      "abs_multiset",
+      "character_multiset",
+      "paren_pairs",
+      "group_count",
+      "normalized_parens",
+      "parent_length",
+      "unchanged_context"
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    labels = [\\\"b\\\", \\\"c\\\", \\\"d\\\", \\\"e\\\", \\\"f\\\", \\\"g\\\", \\\"h\\\", \\\"i\\\", \\\"j\\\", \\\"k\\\"]\\n    count = 3 + rng.randrange(5)\\n    tail = rng.sample(labels, count - 1)\\n    values = [\\\"A\\\"] + tail\\n    off_values = [values[1], values[0]] + values[2:]\\n    return [[values]], [[off_values]]\\n\\n\\ndef phi(args):\\n    values = args[0]\\n    return len(values) >= 3 and values[0] == \\\"A\\\"\\n\\n\\ndef preserved(args):\\n    return {\\\"multiset\\\": sorted(args[0])}\\n\\n\\ndef edit(on_args, off_args):\\n    on_values = on_args[0]\\n    off_values = off_args[0]\\n    return on_values != off_values and sorted(on_values) == sorted(off_values)\\n\",\"condition_description\":\"The on-input has at least three strings and begins with the marker string 'A'. The off-input is a different ordering of the same strings, with 'A' moved away from the first position.\",\"edit_description\":\"Permute the strings in the sole positional list by swapping its first two elements.\",\"preserved_description\":\"The exact multiset of strings in the selected list is preserved.\",\"edit_rule\":\"sequence_permutation\",\"edit_path\":[0],\"preserved_features\":[\"multiset\"]}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": [
+            [
+              [
+                "A",
+                "d",
+                "i",
+                "k",
+                "c",
+                "f",
+                "h"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "b",
+                "j",
+                "g"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "e",
+                "f"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "f",
+                "h",
+                "c"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "h",
+                "c",
+                "k",
+                "d",
+                "j",
+                "e"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "j",
+                "h",
+                "f"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "e",
+                "c",
+                "h",
+                "i",
+                "g"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "A",
+                "k",
+                "j",
+                "e",
+                "f",
+                "h",
+                "c"
+              ]
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "annotated_element_type:strings",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "d",
+                "i",
+                "k",
+                "c",
+                "f",
+                "h"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.06837295800141874
+        },
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "b",
+                "j",
+                "g"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.06667670800015912
+        },
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "e",
+                "f"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.06501699999716948
+        },
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "f",
+                "h",
+                "c"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.06398683299994445
+        },
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "h",
+                "c",
+                "k",
+                "d",
+                "j",
+                "e"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.06187720799789531
+        },
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "j",
+                "h",
+                "f"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.06257604100028402
+        },
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "e",
+                "c",
+                "h",
+                "i",
+                "g"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.06402000000161934
+        },
+        {
+          "status": "ok",
+          "on": [
+            [
+              [
+                "A",
+                "k",
+                "j",
+                "e",
+                "f",
+                "h",
+                "c"
+              ]
+            ]
+          ],
+          "phi_on": false,
+          "generator_calls": 1,
+          "predicate_calls": 1,
+          "wall_seconds": 0.05967479199898662
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "B",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"condition_description\": ..., \"edit_description\": ..., \"preserved_description\": ..., \"edit_rule\": ..., \"edit_path\": [integer indices into the positional args and nested lists], \"preserved_features\": [names from the trusted feature menu]}. Define G(seed)->(on_args,off_args), phi(args)->bool, preserved(args)->nonempty dict, edit(on_args,off_args)->bool. All are input-only. Declare a meaningful structural relationship, not a literal witness predicate or constant True placeholder. Both inputs must satisfy shape AND the official contract; phi(on)=True, phi(off)=False. Host checks the selected edit independently and verifies all rest-of-input is unchanged. Declare at least one independently measured input property from the trusted feature menu; the host computes it, so a model-returned constant cannot self-certify preservation. A property such as length may have a fixed value across seeds. Shared A/B initial uses the same G and first four on seeds. Optimize only on-inputs. Eight on inputs per round; off is never executed or returned. No off, edit or preserved retention gate applies to B. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        []
+      ],
+      [
+        [
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      [
+        [
+          "x",
+          "y",
+          "z",
+          "w",
+          "k"
+        ]
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "interface_clarification": {
+      "version": "paired-interface",
+      "scope": "Documentation of existing metadata only. Existing host legality checks, edit relations, comparison, thresholds and B on-only retention remain unchanged.",
+      "output_metadata_schema": {
+        "edit_rule": {
+          "type": "string",
+          "enum": [
+            "numeric_leaf_change",
+            "sequence_permutation",
+            "sequence_single_insert_delete",
+            "string_character_edit",
+            "string_rearrangement",
+            "balanced_parenthesis_redistribution"
+          ],
+          "constraint": "Must equal one enum key exactly; no natural-language sentence, synonym or descriptive suffix."
+        },
+        "edit_description": {
+          "type": "string",
+          "purpose": "Put human-readable explanation of the edit here, not in edit_rule."
+        },
+        "edit_path": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "purpose": "Select one node starting from the positional args list. Every traversal step indexes a plain list; Boolean indices, string indexing and dictionary keys are unsupported."
+        },
+        "preserved_features": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "length",
+              "sum",
+              "multiset",
+              "abs_multiset",
+              "character_multiset",
+              "paren_pairs",
+              "group_count",
+              "normalized_parens",
+              "parent_length",
+              "unchanged_context"
+            ]
+          },
+          "constraint": "Every name must exist for selected nodes on both inputs and its host-measured value must be equal. A declaration does not certify preservation."
+        }
+      },
+      "trusted_edit_keys_with_existing_meanings": {
+        "numeric_leaf_change": "Change exactly one numeric leaf at edit_path; every other input position is identical.",
+        "sequence_permutation": "Reorder the list selected by edit_path, preserving its exact typed multiset.",
+        "sequence_single_insert_delete": "Insert/delete one list element at edit_path; all other input positions identical.",
+        "string_character_edit": "Insert/delete/substitute exactly one character in the string at edit_path.",
+        "string_rearrangement": "Reorder characters, preserving length and character multiset.",
+        "balanced_parenthesis_redistribution": "Replace the selected balanced parentheses/space string with a different balanced normalized structure having the same pair count."
+      },
+      "feature_scope": {
+        "length": {
+          "scope": "selected",
+          "types": [
+            "list",
+            "str"
+          ],
+          "definition": "Length of exactly args[edit_path], not its parent."
+        },
+        "sum": {
+          "scope": "selected",
+          "types": [
+            "list_of_int_or_float_excluding_bool"
+          ],
+          "definition": "Sum of selected numeric list; empty list gives0. Not the sum of the containing list when selected is a scalar."
+        },
+        "multiset": {
+          "scope": "selected",
+          "types": [
+            "list"
+          ],
+          "definition": "Exact typed multiset of selected list elements, recursively preserving int/float and list/dict distinctions."
+        },
+        "abs_multiset": {
+          "scope": "selected",
+          "types": [
+            "list_of_int_or_float_excluding_bool"
+          ],
+          "definition": "Sorted absolute values of selected numeric list, retaining exact typed value comparison; empty list is supported."
+        },
+        "character_multiset": {
+          "scope": "selected",
+          "types": [
+            "str"
+          ],
+          "definition": "Sorted characters of selected string, including ASCII spaces."
+        },
+        "paren_pairs": {
+          "scope": "selected",
+          "types": [
+            "balanced_parentheses_and_ASCII_spaces_string"
+          ],
+          "definition": "Pair count after removing ASCII spaces; remaining characters must be balanced parentheses. Empty normalized string yields0."
+        },
+        "group_count": {
+          "scope": "selected",
+          "types": [
+            "balanced_parentheses_and_ASCII_spaces_string"
+          ],
+          "definition": "Number of returns to depth0 in the balanced string after removing ASCII spaces. Empty normalized string yields0."
+        },
+        "normalized_parens": {
+          "scope": "selected",
+          "types": [
+            "balanced_parentheses_and_ASCII_spaces_string"
+          ],
+          "definition": "The full balanced parentheses string after removing ASCII spaces; declaring it requires identical normalized structure."
+        },
+        "parent_length": {
+          "scope": "parent_at_edit_path_without_last_index",
+          "types": [
+            "list"
+          ],
+          "definition": "Length of args reached by edit_path[:-1]; with path[0,1], length of args[0]. With path[0], positional argument count."
+        },
+        "unchanged_context": {
+          "scope": "whole_positional_args_with_selected_hole",
+          "types": [
+            "plain_positional_args_list_with_valid_path"
+          ],
+          "definition": "Entire args with only the selected node replaced by the fixed host hole marker; everything outside selected must remain identical under typed comparison."
+        }
+      },
+      "numeric_leaf_interface_example": {
+        "on_args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "off_args": [
+          [
+            1,
+            3
+          ]
+        ],
+        "edit_path": [
+          0,
+          1
+        ],
+        "selected_on": 2,
+        "selected_off": 3,
+        "edit_rule": "numeric_leaf_change",
+        "edit_description": "Replace the second numeric element of the first argument.",
+        "preserved_features": [
+          "parent_length"
+        ],
+        "measured_parent_length_on": 2,
+        "measured_parent_length_off": 2,
+        "warning": "Pure interface illustration only: length is unavailable on these scalar selected nodes. This example asserts no task legality, phi relationship, donor error or retention success."
+      },
+      "B_note": "B remains on-only: this explanatory schema does not add an off/edit/preserved execution or retention gate.",
+      "scalar_root_limit": "With edit_path=[0], parent_length is positional argument count; with a single positional argument unchanged_context is only the fixed hole. Neither establishes a substantive scalar invariant.",
+      "limitations": "No existing scalar parity/sign feature is added. Available features may be insufficient for some tasks or meaningful invariants. This documentation does not establish full164 coverage or improved model compliance."
+    },
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "23fa46a25d198e8a48a1e2bcd43094e05a10c2b3237a7f8d17acceda08366533",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "32b4d757eb3886176c1f080e79ba6342d24e10ea2b1122ecdd147e22ebee7259",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "f5741c7e18378c067df92512758a8bed0aa4ca01a7c05a2416ce65b5464b7b90",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "c8f67a3a2257a5056e7200a4d589654a731a8a462c639d153766518d2665cef3",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

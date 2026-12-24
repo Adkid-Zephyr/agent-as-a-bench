@@ -1,0 +1,776 @@
+{
+  "operation_id": "construction/HumanEval/57/0/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/57",
+    "prompt": "\n\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n",
+    "official_prompt": "\n\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n",
+    "entry_point": "monotonic",
+    "contract": "\n    assert type(l) == list, \"invalid inputs\" # $_CONTRACT_$\n    assert all(type(x) in (int, float, bool) for x in l), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "l",
+        "types": [
+          "list"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": "list"
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      [
+        1,
+        20,
+        4,
+        10
+      ]
+    ],
+    "common_observations": [
+      {
+        "args": [
+          [
+            1,
+            20,
+            4,
+            10
+          ]
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.07937412500177743
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": false
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.08763533299861592
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": true
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08257500000036089
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08979654199720244
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.07903291700131376
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08023341700027231
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "match",
+          "match",
+          "match"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": false,
+            "candidate": true,
+            "reason": "value"
+          },
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    probes = [\\n        [[]],\\n        [[0]],\\n        [[1]],\\n        [[1, 1]],\\n        [[1, 2]],\\n        [[2, 1]],\\n        [[1, 2, 4, 20]],\\n        [[4, 1, 0, -10]],\\n        [[1, 20, 4, 10]],\\n        [[4, 1, 1, 0]],\\n        [[1, 1, 1, 1]],\\n        [[1, 1, 2]],\\n        [[2, 1, 1]],\\n        [[1, 2, 3, 2, 5, 60]],\\n        [[1, 2, 3, 4, 5, 60]],\\n        [[9, 9, 9, 9]],\\n        [[-3.5, -1.0, 0.0, 2.25]],\\n        [[2.25, 0.0, -1.0, -3.5]],\\n        [[0.0, 0.0, 1.0]],\\n        [[1.0, 0.0, 1.0]],\\n    ]\\n    for _ in range(24):\\n        mode = rng.randrange(6)\\n        n = rng.randrange(0, 11)\\n        start = rng.randrange(-20, 21)\\n        if mode == 0:\\n            step = rng.randrange(0, 8)\\n            values = [start + i * step for i in range(n)]\\n        elif mode == 1:\\n            step = rng.randrange(0, 8)\\n            values = [start - i * step for i in range(n)]\\n        elif mode == 2:\\n            values = [start for _ in range(n)]\\n        elif mode == 3:\\n            values = []\\n            current = start\\n            for _ in range(n):\\n                current += rng.randrange(0, 8)\\n                values.append(current)\\n        elif mode == 4:\\n            values = []\\n            current = start\\n            for _ in range(n):\\n                current -= rng.randrange(0, 8)\\n                values.append(current)\\n        else:\\n            values = [rng.randrange(-30, 31) for _ in range(n)]\\n        probes.append([values])\\n    for _ in range(12):\\n        n = rng.randrange(2, 9)\\n        values = [rng.randrange(-10, 11) for _ in range(n)]\\n        pivot = rng.randrange(1, n)\\n        values[pivot] = values[pivot - 1]\\n        probes.append([values])\\n    return probes\\n\\n\\nstrategy_description = \\\"Use deterministic local randomness with a strong fixed core covering empty and singleton lists, increasing and decreasing sequences, equal adjacent values, all-equal lists, and clear non-monotonic patterns. Add generated nondecreasing, nonincreasing, constant, repeated-value, and arbitrary numeric lists to distinguish the correct non-strict definition from strict, increasing-only, uniqueness-based, and recursive edge-case implementations.\\\"\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 926,
+            "sha256": "54f570657a6d2714ab5e8e7acaa93e744e4be8a0daf028eeda5fe46bb91d9f14",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-11"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 987,
+            "sha256": "8e96089eb16833894947aa43583d3ac36b31387b5b12a11e777df70ff35f1e62",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-13"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 856,
+            "sha256": "12423843a08290c47106ed8e5f5c58be9f53250ccda265e9875097b5262d90e2",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[]],"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 883,
+            "sha256": "f158ff18627380c8e7144a4f9b0a0d9ec188340a678ccdd45ac3edb3041ba748",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-9,"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 965,
+            "sha256": "fdb67027dc01311a10b78787dd8435d73dc7ade6732b410eb7db365a8aa2c126",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[12]"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 937,
+            "sha256": "5f0194e52de113dc09110457f0fad187af21beeb84c276d433eb33d2f927e892",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-4,"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 823,
+            "sha256": "7c0400ba5aaa1489cc79ef96eac4b780b00239e8c4ce572ee05f70bbce54eed6",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[21,"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 936,
+            "sha256": "4700f6d68bb820797a80b13f1ca894c893c5a0466441913356aa1180a50ed850",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[8,-"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 926,
+            "sha256": "54f570657a6d2714ab5e8e7acaa93e744e4be8a0daf028eeda5fe46bb91d9f14",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-11"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04944316699766205
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 987,
+            "sha256": "8e96089eb16833894947aa43583d3ac36b31387b5b12a11e777df70ff35f1e62",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-13"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05146629199953168
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 856,
+            "sha256": "12423843a08290c47106ed8e5f5c58be9f53250ccda265e9875097b5262d90e2",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[]],"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.0511846669978695
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 883,
+            "sha256": "f158ff18627380c8e7144a4f9b0a0d9ec188340a678ccdd45ac3edb3041ba748",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-9,"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04945137500180863
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 965,
+            "sha256": "fdb67027dc01311a10b78787dd8435d73dc7ade6732b410eb7db365a8aa2c126",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[12]"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05914920899886056
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 937,
+            "sha256": "5f0194e52de113dc09110457f0fad187af21beeb84c276d433eb33d2f927e892",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[-4,"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.048802624998643296
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 823,
+            "sha256": "7c0400ba5aaa1489cc79ef96eac4b780b00239e8c4ce572ee05f70bbce54eed6",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[21,"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05106399999931455
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 936,
+            "sha256": "4700f6d68bb820797a80b13f1ca894c893c5a0466441913356aa1180a50ed850",
+            "preview": "[[[]],[[0]],[[1]],[[1,1]],[[1,2]],[[2,1]],[[1,2,4,20]],[[4,1,0,-10]],[[1,20,4,10]],[[4,1,1,0]],[[1,1,1,1]],[[1,1,2]],[[2,1,1]],[[1,2,3,2,5,60]],[[1,2,3,4,5,60]],[[9,9,9,9]],[[-3.5,-1.0,0.0,2.25]],[[2.25,0.0,-1.0,-3.5]],[[0.0,0.0,1.0]],[[1.0,0.0,1.0]],[[8,-"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.049498667001898866
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        [
+          1,
+          2,
+          4,
+          10
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          4,
+          20
+        ]
+      ],
+      [
+        [
+          1,
+          20,
+          4,
+          10
+        ]
+      ],
+      [
+        [
+          4,
+          1,
+          0,
+          -10
+        ]
+      ],
+      [
+        [
+          4,
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          2,
+          5,
+          60
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          60
+        ]
+      ],
+      [
+        [
+          9,
+          9,
+          9,
+          9
+        ]
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "e0d1c7a0ea2a124ca24cbfab9a6856faf8fa9ff294aba7ae58736df280c1dd37",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "d0055c05607a5ea82bf27a1e98e82fe21d40f640f43deaa7ca46da04b0794c33",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "11197de5d58bcad8084ba6110cd0c615378bd97a15ca3191a867fd7702ce56e6",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "7b8a74cd189205bac6dad63bf2dc54c03b30c6153d8f1c6b143b113877a5ba7f",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

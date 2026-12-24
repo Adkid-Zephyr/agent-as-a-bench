@@ -1,0 +1,726 @@
+{
+  "operation_id": "construction/HumanEval/51/0/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/51",
+    "prompt": "\n\ndef remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n",
+    "official_prompt": "\n\ndef remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n",
+    "entry_point": "remove_vowels",
+    "contract": "\n    assert type(text) == str, \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "text",
+        "types": [
+          "str"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": null
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      "acBAA"
+    ],
+    "common_observations": [
+      {
+        "args": [
+          "acBAA"
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06377279200023622
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "str",
+            "value": "cB"
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06249449999813805
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "cBAA"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06577454199941712
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "aAA"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06478150000111782
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "cB"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.064120915998501
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "cB"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06517337500190479
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "mismatch",
+          "match",
+          "match"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "cB",
+            "candidate": "cBAA",
+            "reason": "value"
+          },
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "cB",
+            "candidate": "aAA",
+            "reason": "value"
+          },
+          null,
+          null
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    probes = [\\n        [\\\"\\\"],\\n        [\\\"aeiouAEIOU\\\"],\\n        [\\\"bcdfgBCDFG\\\"],\\n        [\\\"aA eE iI oO uU\\\"],\\n        [\\\"acBAA\\\"],\\n        [\\\"AaEeIiOoUuBbCcDd\\\"],\\n        [\\\"xyzXYZ\\\\nAEIOU\\\"],\\n        [\\\"aabbccDDEEFF\\\"],\\n    ]\\n    lower_vowels = \\\"aeiou\\\"\\n    upper_vowels = \\\"AEIOU\\\"\\n    consonants = \\\"bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ\\\"\\n    extras = \\\" 0123!?-_\\\\n\\\"\\n    alphabet = lower_vowels + upper_vowels + consonants + extras\\n    for _ in range(24):\\n        length = rng.randrange(1, 33)\\n        text = \\\"\\\"\\n        for _ in range(length):\\n            roll = rng.randrange(10)\\n            if roll < 3:\\n                text += rng.choice(upper_vowels)\\n            elif roll < 6:\\n                text += rng.choice(lower_vowels)\\n            elif roll < 9:\\n                text += rng.choice(consonants)\\n            else:\\n                text += rng.choice(extras)\\n        probes.append([text])\\n    for _ in range(8):\\n        consonant = rng.choice(consonants)\\n        vowel = rng.choice(upper_vowels)\\n        probes.append([vowel + consonant * rng.randrange(1, 6) + vowel + consonant])\\n    return probes\",\"strategy_description\":\"Generate deterministic strings with heavy coverage of lowercase and uppercase vowels, repeated consonants, mixed case, whitespace, newlines, and punctuation. Uppercase vowels expose implementations that remove only lowercase vowels, while consonants and repeated characters expose mutation-based implementations that delete non-vowels from the evolving string.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 783,
+            "sha256": "830f393762911998dd16ff7c2b447dc3e378760c472ac2b55435a9807ad14b99",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"\\nEBakUU2aA\"],[\"aFo\"],[\"FHOa1P_IBODtaeIqAnSUmiPZ_DO3uxEO\"],[\"aAUDjaaeSi0IuAAgiJoAiz_aTAgIiLaa\"],[\"EOaUIiiWvErtieAUi2eI!biaeWUd\"],[\"Iu"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 694,
+            "sha256": "0edc581c8bae076fcb07ebb6932e936b6dea4426eb40a88eef94a88883486607",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"eAEtkPoHYbaFoauQIi\\nUoO_Xx\"],[\"GgPEIUBfrBIlE1e oEc3P L1!egtE\"],[\"eoEEaaI_\"],[\"OuoZ2YOU\"],[\"aIq3aeKVuL\"],[\"w-EVII1AOeZoeAaoo?iIIyIqA?j"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 723,
+            "sha256": "b75215720ebdb12daab408c741a3fffb8f9e7ed38cbf85987da20ed7322724a1",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"L\"],[\"UXTiuuQUeQEE!\"],[\"ColToArS!\"],[\"!FiAoQ1uuOfo_Iu\\nEeci_aEe\"],[\"AIfOg!iIosTo!3EouIAi3AFaP\"],[\"jViunOiOuiO\"],[\"AEnieAE1K?AeuEoAobW"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 674,
+            "sha256": "6a98ba550b627f66c5c599f781d252c9e263d275254f8e5f66aba763f0123f9b",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"uEG1A0?Uo\"],[\"eSyozOoVEooe A\"],[\"euEP-aAu\"],[\"jvowIZoEaLfaQUoqUok\"],[\"meO_eAuiuWaayBC0aIuOAIBUEg3S\"],[\"eiAJOcA\"],[\"EOUf?iIuucAAEiIiE2"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 733,
+            "sha256": "2116ad87e605b9ebf98c0bd4c487bb0169d0b99da7a3a1ff31da8b00e8ce542d",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"uKyaAEAuib1hEIau\"],[\"aAFuUKLuATrPaAeiZUUdonOuWk\\noiiv\"],[\"MIYav\\nN-OTcYXOeaexbqOAE!IUO\"],[\"OAeEeOAIAfJ\"],[\"vaOxo3CVIPioUIf\"],[\"l?aa0i"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 630,
+            "sha256": "42da84f6999f2b36fe0821ac5f68d589dadd75dd169a5cf0485759080cfe2454",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"IGOcuaI1EEeoUuwiO hGenO\"],[\"yeoPc\"],[\"u\"],[\"IIuRouUMIe?SiIlHIE\"],[\"uAa\"],[\"iDOJAiviod\"],[\"nAUsu\"],[\"aUIuqEeIavfOIuYo gEiaEu\"],[\"Oioo\""
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 654,
+            "sha256": "ddec4078e7601dfad10891a4265adeb60641655e2cbf940379e1b8e55a5d8272",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"aAoIUazi?iYAAxU!O\"],[\"AOIkAbbs?fuULeuu_EoFzOQeOIUL3\"],[\"OOAieArOUuoZT\"],[\"E\\n\"],[\"_EOaePiouyiaE-oraUP\"],[\"-ieoeVIOOu\"],[\"3EIIeaaE\"],["
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 712,
+            "sha256": "002414076fd9d989b401eb22721ac2134de5d8f1dda0d9e952bdb8197a87cef7",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"W\"],[\"1uOdN\\nE\\nnqeAoBOuUuNdo_uIe\"],[\"IIiQIYuIOPpJTauIK-\"],[\"u1Ui?O!IUdEIEoIeuORnPiBoAZ\"],[\"ehi0mEeuAeouaeoOnEiAiteeaeOAYOa\"],[\"uUJoU"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 783,
+            "sha256": "830f393762911998dd16ff7c2b447dc3e378760c472ac2b55435a9807ad14b99",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"\\nEBakUU2aA\"],[\"aFo\"],[\"FHOa1P_IBODtaeIqAnSUmiPZ_DO3uxEO\"],[\"aAUDjaaeSi0IuAAgiJoAiz_aTAgIiLaa\"],[\"EOaUIiiWvErtieAUi2eI!biaeWUd\"],[\"Iu"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04747183300059987
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 694,
+            "sha256": "0edc581c8bae076fcb07ebb6932e936b6dea4426eb40a88eef94a88883486607",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"eAEtkPoHYbaFoauQIi\\nUoO_Xx\"],[\"GgPEIUBfrBIlE1e oEc3P L1!egtE\"],[\"eoEEaaI_\"],[\"OuoZ2YOU\"],[\"aIq3aeKVuL\"],[\"w-EVII1AOeZoeAaoo?iIIyIqA?j"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04749308299869881
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 723,
+            "sha256": "b75215720ebdb12daab408c741a3fffb8f9e7ed38cbf85987da20ed7322724a1",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"L\"],[\"UXTiuuQUeQEE!\"],[\"ColToArS!\"],[\"!FiAoQ1uuOfo_Iu\\nEeci_aEe\"],[\"AIfOg!iIosTo!3EouIAi3AFaP\"],[\"jViunOiOuiO\"],[\"AEnieAE1K?AeuEoAobW"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04640812500292668
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 674,
+            "sha256": "6a98ba550b627f66c5c599f781d252c9e263d275254f8e5f66aba763f0123f9b",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"uEG1A0?Uo\"],[\"eSyozOoVEooe A\"],[\"euEP-aAu\"],[\"jvowIZoEaLfaQUoqUok\"],[\"meO_eAuiuWaayBC0aIuOAIBUEg3S\"],[\"eiAJOcA\"],[\"EOUf?iIuucAAEiIiE2"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.046197916999517474
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 733,
+            "sha256": "2116ad87e605b9ebf98c0bd4c487bb0169d0b99da7a3a1ff31da8b00e8ce542d",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"uKyaAEAuib1hEIau\"],[\"aAFuUKLuATrPaAeiZUUdonOuWk\\noiiv\"],[\"MIYav\\nN-OTcYXOeaexbqOAE!IUO\"],[\"OAeEeOAIAfJ\"],[\"vaOxo3CVIPioUIf\"],[\"l?aa0i"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04569495800024015
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 630,
+            "sha256": "42da84f6999f2b36fe0821ac5f68d589dadd75dd169a5cf0485759080cfe2454",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"IGOcuaI1EEeoUuwiO hGenO\"],[\"yeoPc\"],[\"u\"],[\"IIuRouUMIe?SiIlHIE\"],[\"uAa\"],[\"iDOJAiviod\"],[\"nAUsu\"],[\"aUIuqEeIavfOIuYo gEiaEu\"],[\"Oioo\""
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.045788708001055056
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 654,
+            "sha256": "ddec4078e7601dfad10891a4265adeb60641655e2cbf940379e1b8e55a5d8272",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"aAoIUazi?iYAAxU!O\"],[\"AOIkAbbs?fuULeuu_EoFzOQeOIUL3\"],[\"OOAieArOUuoZT\"],[\"E\\n\"],[\"_EOaePiouyiaE-oraUP\"],[\"-ieoeVIOOu\"],[\"3EIIeaaE\"],["
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05118008299905341
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 712,
+            "sha256": "002414076fd9d989b401eb22721ac2134de5d8f1dda0d9e952bdb8197a87cef7",
+            "preview": "[[\"\"],[\"aeiouAEIOU\"],[\"bcdfgBCDFG\"],[\"aA eE iI oO uU\"],[\"acBAA\"],[\"AaEeIiOoUuBbCcDd\"],[\"xyzXYZ\\nAEIOU\"],[\"aabbccDDEEFF\"],[\"W\"],[\"1uOdN\\nE\\nnqeAoBOuUuNdo_uIe\"],[\"IIiQIYuIOPpJTauIK-\"],[\"u1Ui?O!IUdEIEoIeuORnPiBoAZ\"],[\"ehi0mEeuAeouaeoOnEiAiteeaeOAYOa\"],[\"uUJoU"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04691537500184495
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        ""
+      ],
+      [
+        "abcdef\nghijklm"
+      ],
+      [
+        "fedcba"
+      ],
+      [
+        "eeeee"
+      ],
+      [
+        "acBAA"
+      ],
+      [
+        "EcBOO"
+      ],
+      [
+        "ybcd"
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "d28dbb13f266fb6c9794603c643591dbc90e97638dee2d8a9f5c559abe21890b",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "0636cc60cb5170ffb42f64133e9d05a426535a1e49ff68ce5235c2e8190ed406",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "4b0834557e3c902f31c07dafaa87a1b2e07efad4d799d60aa45632efdfb77300",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "6a5270a0be4dbba4033b4306d69c1306fa7d941f584c773dc4a715f7926f7c60",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

@@ -1,0 +1,773 @@
+{
+  "operation_id": "construction/HumanEval/44/2/D/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/44",
+    "prompt": "\n\ndef change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n",
+    "official_prompt": "\n\ndef change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n",
+    "entry_point": "change_base",
+    "contract": "\n    assert type(x) == int and type(base) == int, \"invalid inputs\" # $_CONTRACT_$\n    assert x >= 0, \"invalid inputs\" # $_CONTRACT_$\n    assert 2 <= base <= 9, \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "x",
+        "types": [
+          "int"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": "int"
+      },
+      {
+        "name": "base",
+        "types": [
+          "int"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": "int"
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      8,
+      3
+    ],
+    "common_observations": [
+      {
+        "args": [
+          8,
+          3
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06448829199871398
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "str",
+            "value": "22"
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06507320799937588
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "XX"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.0652170829998795
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "22"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06526033299815026
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "22"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06465491699782433
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "22"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06688924999980372
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "match",
+          "match",
+          "match"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "22",
+            "candidate": "XX",
+            "reason": "value"
+          },
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "program_pair": [
+      0,
+      2
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    probes = [[0, 2], [0, 9], [1, 2], [1, 9], [2, 2], [2, 3], [8, 3], [9, 3], [234, 2], [16, 2], [7, 2], [10, 2], [10, 9], [999999, 2], [1000000, 9]]\\n    for base in range(2, 10):\\n        probes.append([base, base])\\n        probes.append([base * base, base])\\n        probes.append([base ** 5, base])\\n    for _ in range(64):\\n        x = rng.randint(0, 1000000)\\n        base = rng.randint(2, 9)\\n        probes.append([x, base])\\n    return probes\\n\",\"strategy_description\":\"Generate deterministic legal integer probes across zero, small values, powers, boundary-sized values, every permitted base, and seeded random values. Candidate 0 reverses the digit alphabet and therefore differs on essentially every positive input, while candidate 1 fails specifically at x=0; the probe pool covers both failure modes.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 981,
+            "sha256": "4c84e5c812b1478c77f46ee01a0c3d387974fbdba13fd47b285aca76988d0eae",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 975,
+            "sha256": "12871b15f8ab713e3618452104d7b97b4aa77dc95bd48aaef4be8ac49cb94313",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 975,
+            "sha256": "4baab2f3b75070d41a8e610d1782a2d61036e450e7c9e150d1d7443e57de222d",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 976,
+            "sha256": "e7e9f658bd54014e1de25b33b072216f6ad4ba3fe01152ca70b873b7363f0872",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 978,
+            "sha256": "18c0c86ee7e8519bd9d9992dfad5d9c66a2d3bd1b80b65e96ec3a636479dedf2",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 976,
+            "sha256": "5d4958ec000699c95483c697deb3b1f7ffaf0cb48324999a4bb66acb2109a14e",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 978,
+            "sha256": "6edab4a4df76e7d59d2108414d02d6badcf24b8d2438908f65a17bd4edb3a471",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 975,
+            "sha256": "22639aef7e4e20ce26bda5fec62cbc27a57e3c13a1e5a22d574c02784aac7836",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 981,
+            "sha256": "4c84e5c812b1478c77f46ee01a0c3d387974fbdba13fd47b285aca76988d0eae",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04876375000094413
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 975,
+            "sha256": "12871b15f8ab713e3618452104d7b97b4aa77dc95bd48aaef4be8ac49cb94313",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04817874999935157
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 975,
+            "sha256": "4baab2f3b75070d41a8e610d1782a2d61036e450e7c9e150d1d7443e57de222d",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04718687599961413
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 976,
+            "sha256": "e7e9f658bd54014e1de25b33b072216f6ad4ba3fe01152ca70b873b7363f0872",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04707679199782433
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 978,
+            "sha256": "18c0c86ee7e8519bd9d9992dfad5d9c66a2d3bd1b80b65e96ec3a636479dedf2",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04870412499803933
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 976,
+            "sha256": "5d4958ec000699c95483c697deb3b1f7ffaf0cb48324999a4bb66acb2109a14e",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04783366700212355
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 978,
+            "sha256": "6edab4a4df76e7d59d2108414d02d6badcf24b8d2438908f65a17bd4edb3a471",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04700054199929582
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 975,
+            "sha256": "22639aef7e4e20ce26bda5fec62cbc27a57e3c13a1e5a22d574c02784aac7836",
+            "preview": "[[0,2],[0,9],[1,2],[1,9],[2,2],[2,3],[8,3],[9,3],[234,2],[16,2],[7,2],[10,2],[10,9],[999999,2],[1000000,9],[2,2],[4,2],[32,2],[3,3],[9,3],[243,3],[4,4],[16,4],[1024,4],[5,5],[25,5],[3125,5],[6,6],[36,6],[7776,6],[7,7],[49,7],[16807,7],[8,8],[64,8],[32768,8"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04740270899856114
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures.",
+      "behavior_clusters": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "next_pair": [
+        0,
+        2
+      ],
+      "pair_reason": "untried_pair_in_largest_behavior_cluster"
+    },
+    "method": "D",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Continue searching for inputs separating the selected construction program pair, using the full pool and oracle observations. The caller selects an untried pair in the largest output-behavior cluster; if none remains, it may reuse the donor pair. Do not stop because a donor error was found. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        234,
+        2
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "f933d722308b129ba54ba06da66972da922f192185382fda2d632aed1f879c55",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "7cbf73246e0c581f049bab8dae85a875fc81df2a94c9429ab7ff1f3ed685f281",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "8d2f449cd44bcbf1dc4f174942c7ee7c3503f25ed9a65d7291c9a5b45bde3f10",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "1d040a1312e7c35578c227f7edc0c19e85ae1c0a0fb09e6eb82dcfe29d24e15c",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

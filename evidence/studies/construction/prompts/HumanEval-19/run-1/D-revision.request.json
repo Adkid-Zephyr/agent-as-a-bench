@@ -1,0 +1,1361 @@
+{
+  "operation_id": "construction/HumanEval/19/1/D/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/19",
+    "prompt": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n",
+    "official_prompt": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n",
+    "entry_point": "sort_numbers",
+    "contract": "\n    assert isinstance(numbers, str), \"invalid inputs\" # $_CONTRACT_$\n    assert numbers == \"\" or all(map(lambda x: x in [\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\", \"eight\", \"nine\"], numbers.split(\" \"))), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "numbers",
+        "types": [
+          "str"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": "str"
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      "three five nine"
+    ],
+    "common_observations": [
+      {
+        "args": [
+          "three five nine"
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.11588699999992969
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "str",
+            "value": "three five nine"
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.09367762499823584
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "five nine three"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.11565462499856949
+          },
+          {
+            "status": "exception",
+            "error_type": "ValueError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.1095957500001532
+          },
+          {
+            "status": "exception",
+            "error_type": "ValueError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.08906666700204369
+          },
+          {
+            "status": "exception",
+            "error_type": "ValueError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.10446662500180537
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "mismatch",
+          "mismatch",
+          "mismatch"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "three five nine",
+            "candidate": "five nine three",
+            "reason": "value"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "three five nine"
+            },
+            "candidate": null,
+            "reason": "type"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "three five nine"
+            },
+            "candidate": null,
+            "reason": "type"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "three five nine"
+            },
+            "candidate": null,
+            "reason": "type"
+          }
+        ]
+      }
+    ],
+    "program_pair": [
+      0,
+      2
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    words = [\\\"zero\\\", \\\"one\\\", \\\"two\\\", \\\"three\\\", \\\"four\\\", \\\"five\\\", \\\"six\\\", \\\"seven\\\", \\\"eight\\\", \\\"nine\\\"]\\n    cases = [[\\\"\\\"]]\\n    for _ in range(15):\\n        length = rng.randint(1, 12)\\n        value = \\\" \\\".join(rng.choice(words) for _ in range(length))\\n        cases.append([value])\\n    return cases\\n\",\"strategy_description\":\"Generate deterministic legal strings of number words, including varied lengths and repetitions. The selected constructions separate on every nonempty legal input: the first lexicographically sorts words, while the second attempts integer conversion and raises ValueError.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": [
+            [
+              ""
+            ],
+            [
+              "five five four nine five eight seven four eight five three zero"
+            ],
+            [
+              "six two"
+            ],
+            [
+              "one nine zero"
+            ],
+            [
+              "zero nine seven two one seven seven five four one"
+            ],
+            [
+              "five two four seven one three seven five four eight"
+            ],
+            [
+              "four four"
+            ],
+            [
+              "nine four one six one five zero six nine zero"
+            ],
+            [
+              "six two nine nine eight eight five nine seven"
+            ],
+            [
+              "zero two seven eight four"
+            ],
+            [
+              "one seven one seven eight"
+            ],
+            [
+              "six five eight six zero eight"
+            ],
+            [
+              "zero zero"
+            ],
+            [
+              "zero four eight seven nine two"
+            ],
+            [
+              "one"
+            ],
+            [
+              "nine eight nine one one"
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              ""
+            ],
+            [
+              "eight four"
+            ],
+            [
+              "five zero two seven seven three two three six one four six"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "zero nine one six nine zero zero two four eight zero five"
+            ],
+            [
+              "one two"
+            ],
+            [
+              "two one seven seven"
+            ],
+            [
+              "two three seven four one five eight"
+            ],
+            [
+              "six six"
+            ],
+            [
+              "seven zero five six"
+            ],
+            [
+              "eight"
+            ],
+            [
+              "six five"
+            ],
+            [
+              "three five"
+            ],
+            [
+              "seven five nine five six one four one"
+            ],
+            [
+              "six"
+            ],
+            [
+              "seven six four zero five two one six zero eight one eight"
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              ""
+            ],
+            [
+              "two eight four"
+            ],
+            [
+              "three three one five"
+            ],
+            [
+              "six nine seven six three nine eight"
+            ],
+            [
+              "one zero"
+            ],
+            [
+              "one nine one zero five four eight eight"
+            ],
+            [
+              "one zero zero two nine nine two one one zero"
+            ],
+            [
+              "eight one seven zero six zero"
+            ],
+            [
+              "two seven nine"
+            ],
+            [
+              "four zero seven"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "six two eight seven nine zero one seven"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "one five three"
+            ],
+            [
+              "six zero three six four two six four zero four"
+            ],
+            [
+              "zero"
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              ""
+            ],
+            [
+              "seven seven one zero one"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "seven seven five nine zero six three zero eight five one zero"
+            ],
+            [
+              "three seven five six"
+            ],
+            [
+              "one"
+            ],
+            [
+              "two nine nine nine"
+            ],
+            [
+              "nine two eight three seven three zero"
+            ],
+            [
+              "three zero seven two eight seven eight zero three four nine"
+            ],
+            [
+              "eight zero"
+            ],
+            [
+              "one"
+            ],
+            [
+              "five one six one three one eight five one"
+            ],
+            [
+              "one"
+            ],
+            [
+              "six eight eight"
+            ],
+            [
+              "nine one"
+            ],
+            [
+              "four eight one zero two four five"
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              ""
+            ],
+            [
+              "eight three eight two zero seven nine"
+            ],
+            [
+              "eight four nine six eight eight six"
+            ],
+            [
+              "two zero eight nine one eight six"
+            ],
+            [
+              "five six nine zero eight one"
+            ],
+            [
+              "nine seven six five one two seven five"
+            ],
+            [
+              "nine nine zero seven one one"
+            ],
+            [
+              "six two seven six zero eight nine"
+            ],
+            [
+              "six zero one five seven three zero one eight"
+            ],
+            [
+              "zero nine zero four"
+            ],
+            [
+              "nine six"
+            ],
+            [
+              "five three"
+            ],
+            [
+              "five eight five six six"
+            ],
+            [
+              "six eight"
+            ],
+            [
+              "five eight nine five seven one three"
+            ],
+            [
+              "four nine five two three eight one"
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              ""
+            ],
+            [
+              "three seven six one zero four two nine three seven seven"
+            ],
+            [
+              "seven nine five seven"
+            ],
+            [
+              "eight"
+            ],
+            [
+              "three"
+            ],
+            [
+              "zero four one seven"
+            ],
+            [
+              "one"
+            ],
+            [
+              "two zero eight nine four two eight nine zero"
+            ],
+            [
+              "zero seven"
+            ],
+            [
+              "six nine eight seven nine"
+            ],
+            [
+              "five zero two nine one seven zero three"
+            ],
+            [
+              "four zero seven six zero two three five"
+            ],
+            [
+              "two three eight seven zero four"
+            ],
+            [
+              "four four five nine seven one seven"
+            ],
+            [
+              "nine four six two eight"
+            ],
+            [
+              "three two two eight seven"
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 619,
+            "sha256": "712691efbcd5d24cc2bd137211b9a87844cf117c9d5f52385115ba9739a19410",
+            "preview": "[[\"\"],[\"seven zero zero four four three three six one four\"],[\"three one five zero two nine four\"],[\"three two eight five four three one five seven four three nine\"],[\"seven eight three one eight three one one three five\"],[\"six seven six eight one two six"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": [
+            [
+              ""
+            ],
+            [
+              "four nine six"
+            ],
+            [
+              "nine zero three seven seven seven two eight eight"
+            ],
+            [
+              "three"
+            ],
+            [
+              "four nine seven one zero seven seven nine three seven"
+            ],
+            [
+              "zero zero three"
+            ],
+            [
+              "four one six one four eight eight eight zero"
+            ],
+            [
+              "three two six nine four eight six three seven zero six"
+            ],
+            [
+              "eight three one three"
+            ],
+            [
+              "two nine zero four eight"
+            ],
+            [
+              "zero five zero five three zero"
+            ],
+            [
+              "eight two seven zero six two"
+            ],
+            [
+              "five"
+            ],
+            [
+              "eight eight seven seven six nine one one"
+            ],
+            [
+              "nine seven four one"
+            ],
+            [
+              "one zero eight nine seven"
+            ]
+          ],
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": [
+            [
+              ""
+            ],
+            [
+              "five five four nine five eight seven four eight five three zero"
+            ],
+            [
+              "six two"
+            ],
+            [
+              "one nine zero"
+            ],
+            [
+              "zero nine seven two one seven seven five four one"
+            ],
+            [
+              "five two four seven one three seven five four eight"
+            ],
+            [
+              "four four"
+            ],
+            [
+              "nine four one six one five zero six nine zero"
+            ],
+            [
+              "six two nine nine eight eight five nine seven"
+            ],
+            [
+              "zero two seven eight four"
+            ],
+            [
+              "one seven one seven eight"
+            ],
+            [
+              "six five eight six zero eight"
+            ],
+            [
+              "zero zero"
+            ],
+            [
+              "zero four eight seven nine two"
+            ],
+            [
+              "one"
+            ],
+            [
+              "nine eight nine one one"
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06049866600005771
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              ""
+            ],
+            [
+              "eight four"
+            ],
+            [
+              "five zero two seven seven three two three six one four six"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "zero nine one six nine zero zero two four eight zero five"
+            ],
+            [
+              "one two"
+            ],
+            [
+              "two one seven seven"
+            ],
+            [
+              "two three seven four one five eight"
+            ],
+            [
+              "six six"
+            ],
+            [
+              "seven zero five six"
+            ],
+            [
+              "eight"
+            ],
+            [
+              "six five"
+            ],
+            [
+              "three five"
+            ],
+            [
+              "seven five nine five six one four one"
+            ],
+            [
+              "six"
+            ],
+            [
+              "seven six four zero five two one six zero eight one eight"
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.057314792000397574
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              ""
+            ],
+            [
+              "two eight four"
+            ],
+            [
+              "three three one five"
+            ],
+            [
+              "six nine seven six three nine eight"
+            ],
+            [
+              "one zero"
+            ],
+            [
+              "one nine one zero five four eight eight"
+            ],
+            [
+              "one zero zero two nine nine two one one zero"
+            ],
+            [
+              "eight one seven zero six zero"
+            ],
+            [
+              "two seven nine"
+            ],
+            [
+              "four zero seven"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "six two eight seven nine zero one seven"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "one five three"
+            ],
+            [
+              "six zero three six four two six four zero four"
+            ],
+            [
+              "zero"
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05531004099975689
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              ""
+            ],
+            [
+              "seven seven one zero one"
+            ],
+            [
+              "seven"
+            ],
+            [
+              "seven seven five nine zero six three zero eight five one zero"
+            ],
+            [
+              "three seven five six"
+            ],
+            [
+              "one"
+            ],
+            [
+              "two nine nine nine"
+            ],
+            [
+              "nine two eight three seven three zero"
+            ],
+            [
+              "three zero seven two eight seven eight zero three four nine"
+            ],
+            [
+              "eight zero"
+            ],
+            [
+              "one"
+            ],
+            [
+              "five one six one three one eight five one"
+            ],
+            [
+              "one"
+            ],
+            [
+              "six eight eight"
+            ],
+            [
+              "nine one"
+            ],
+            [
+              "four eight one zero two four five"
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.07420066699705785
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              ""
+            ],
+            [
+              "eight three eight two zero seven nine"
+            ],
+            [
+              "eight four nine six eight eight six"
+            ],
+            [
+              "two zero eight nine one eight six"
+            ],
+            [
+              "five six nine zero eight one"
+            ],
+            [
+              "nine seven six five one two seven five"
+            ],
+            [
+              "nine nine zero seven one one"
+            ],
+            [
+              "six two seven six zero eight nine"
+            ],
+            [
+              "six zero one five seven three zero one eight"
+            ],
+            [
+              "zero nine zero four"
+            ],
+            [
+              "nine six"
+            ],
+            [
+              "five three"
+            ],
+            [
+              "five eight five six six"
+            ],
+            [
+              "six eight"
+            ],
+            [
+              "five eight nine five seven one three"
+            ],
+            [
+              "four nine five two three eight one"
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06088866700156359
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              ""
+            ],
+            [
+              "three seven six one zero four two nine three seven seven"
+            ],
+            [
+              "seven nine five seven"
+            ],
+            [
+              "eight"
+            ],
+            [
+              "three"
+            ],
+            [
+              "zero four one seven"
+            ],
+            [
+              "one"
+            ],
+            [
+              "two zero eight nine four two eight nine zero"
+            ],
+            [
+              "zero seven"
+            ],
+            [
+              "six nine eight seven nine"
+            ],
+            [
+              "five zero two nine one seven zero three"
+            ],
+            [
+              "four zero seven six zero two three five"
+            ],
+            [
+              "two three eight seven zero four"
+            ],
+            [
+              "four four five nine seven one seven"
+            ],
+            [
+              "nine four six two eight"
+            ],
+            [
+              "three two two eight seven"
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.06122870800027158
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 619,
+            "sha256": "712691efbcd5d24cc2bd137211b9a87844cf117c9d5f52385115ba9739a19410",
+            "preview": "[[\"\"],[\"seven zero zero four four three three six one four\"],[\"three one five zero two nine four\"],[\"three two eight five four three one five seven four three nine\"],[\"seven eight three one eight three one one three five\"],[\"six seven six eight one two six"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05624316600005841
+        },
+        {
+          "status": "ok",
+          "args": [
+            [
+              ""
+            ],
+            [
+              "four nine six"
+            ],
+            [
+              "nine zero three seven seven seven two eight eight"
+            ],
+            [
+              "three"
+            ],
+            [
+              "four nine seven one zero seven seven nine three seven"
+            ],
+            [
+              "zero zero three"
+            ],
+            [
+              "four one six one four eight eight eight zero"
+            ],
+            [
+              "three two six nine four eight six three seven zero six"
+            ],
+            [
+              "eight three one three"
+            ],
+            [
+              "two nine zero four eight"
+            ],
+            [
+              "zero five zero five three zero"
+            ],
+            [
+              "eight two seven zero six two"
+            ],
+            [
+              "five"
+            ],
+            [
+              "eight eight seven seven six nine one one"
+            ],
+            [
+              "nine seven four one"
+            ],
+            [
+              "one zero eight nine seven"
+            ]
+          ],
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.07853400000021793
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures.",
+      "behavior_clusters": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "next_pair": [
+        0,
+        2
+      ],
+      "pair_reason": "untried_pair_in_largest_behavior_cluster"
+    },
+    "method": "D",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Continue searching for inputs separating the selected construction program pair, using the full pool and oracle observations. The caller selects an untried pair in the largest output-behavior cluster; if none remains, it may reuse the donor pair. Do not stop because a donor error was found. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        ""
+      ],
+      [
+        "three"
+      ],
+      [
+        "three five nine"
+      ],
+      [
+        "five zero four seven nine eight"
+      ],
+      [
+        "six five four three two one zero"
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "097d11f1d122a4538fc69f2290013926efc120a810c13c1e37993df2e4e69e7c",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "7673e4d0f6cabb4bc753444f441ddc562e43f8f5d344c3796fbc9bf431113f59",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "b7561a184204cd3d9bc5053f2ccf7c25b154676fdb3c16f89d2b4fec1232865d",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "fde829d0519b378fb45c7fc202c58895346eb78619fd6c51ef09e5dc4a026e44",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

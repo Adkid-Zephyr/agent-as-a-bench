@@ -1,0 +1,659 @@
+{
+  "operation_id": "construction/HumanEval/141/2/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/141",
+    "prompt": "\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n",
+    "official_prompt": "\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    Examples:\n    file_name_check(\"example.txt\") # => 'Yes'\n    file_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n    \"\"\"\n",
+    "entry_point": "file_name_check",
+    "contract": "\n    assert isinstance(file_name, str), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "file_name",
+        "types": [
+          "str"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": null
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      "example.txt"
+    ],
+    "common_observations": [
+      {
+        "args": [
+          "example.txt"
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.054764917003922164
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "str",
+            "value": "Yes"
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.05218658300145762
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "str",
+              "value": "No"
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.0567840410003555
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "none",
+              "value": null
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.05608024999673944
+          },
+          {
+            "status": "unsupported",
+            "reason": "unsupported_output_type",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.05871329200454056
+          },
+          {
+            "status": "exception",
+            "error_type": "NameError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.059320791995560285
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "mismatch",
+          "UNKNOWN",
+          "mismatch"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": "Yes",
+            "candidate": "No",
+            "reason": "value"
+          },
+          {
+            "path": [
+              "type"
+            ],
+            "reference": "str",
+            "candidate": "none",
+            "reason": "value"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "Yes"
+            },
+            "candidate": null,
+            "reason": "type"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "str",
+              "value": "Yes"
+            },
+            "candidate": null,
+            "reason": "type"
+          }
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef G(seed):\\n    r = random.Random(seed)\\n    out = []\\n    def add(s):\\n        out.append([s])\\n    fixed = [\\n        \\\"example.txt\\\", \\\"1example.dll\\\", \\\"s1sdf3.asd\\\", \\\"K.dll\\\", \\\"MY16FILE3.exe\\\",\\n        \\\"His12FILE94.exe\\\", \\\"_Y.txt\\\", \\\"?aREYA.exe\\\", \\\"/this_is_valid.dll\\\",\\n        \\\"this_is_valid.wow\\\", \\\"this_is_valid.txt\\\", \\\"this_is_valid.txtexe\\\",\\n        \\\"#this2_i4s_5valid.ten\\\", \\\"@this1_is6_valid.exe\\\", \\\"this_is_12valid.6exe4.txt\\\",\\n        \\\"all.exe.txt\\\", \\\"a.txt\\\", \\\"A.exe\\\", \\\"z.dll\\\", \\\"abc123.txt\\\", \\\"abc1234.txt\\\",\\n        \\\"abc. txt\\\", \\\"abc.TXT\\\", \\\"abc.Txt\\\", \\\"abc\\\", \\\".txt\\\", \\\"txt.\\\", \\\"a.\\\", \\\".\\\",\\n        \\\"..\\\", \\\"a..txt\\\", \\\"a.txt.exe\\\", \\\"a/b.txt\\\", \\\"a\\\\\\\\b.dll\\\", \\\"a_b-c.exe\\\",\\n        \\\"a b.txt\\\", \\\"a+b.txt\\\", \\\"é.txt\\\", \\\"你.txt\\\", \\\"9.txt\\\", \\\"_a.txt\\\", \\\"-a.txt\\\",\\n        \\\"a1b2c3.dll\\\", \\\"a1b2c3d.exe\\\", \\\"abc. dll\\\", \\\"abc.txt \\\", \\\" abc.txt\\\",\\n        \\\"abc.txt\\\\n\\\", \\\"abc\\\\t.txt\\\", \\\"abc.exe.exe\\\", \\\"abc.dl\\\", \\\"abc.dlll\\\",\\n        \\\"abc.tx\\\", \\\"abc.ex e\\\", \\\"abc.dll0\\\", \\\"abc0.dll\\\", \\\"abc00.exe\\\", \\\"abc000.txt\\\",\\n        \\\"abc0000.dll\\\", \\\"A1B2C3.exe\\\", \\\"q9q9q9q9.exe\\\"\\n    ]\\n    for s in fixed:\\n        add(s)\\n    letters = \\\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\\\"\\n    body = \\\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789-\\\"\\n    exts = [\\\"txt\\\", \\\"exe\\\", \\\"dll\\\"]\\n    for i in range(45):\\n        n = r.randint(0, 14)\\n        p = r.choice(letters) + ''.join(r.choice(body) for _ in range(n))\\n        add(p + \\\".\\\" + r.choice(exts))\\n    for i in range(30):\\n        n = r.randint(0, 12)\\n        p = r.choice(letters) + ''.join(r.choice(body) for _ in range(n))\\n        d = r.randint(4, 8)\\n        p += ''.join(r.choice(\\\"0123456789\\\") for _ in range(d))\\n        add(p + \\\".\\\" + r.choice(exts))\\n    for i in range(25):\\n        p = ''.join(r.choice(body) for _ in range(r.randint(0, 12)))\\n        add(p + \\\".\\\" + r.choice([\\\"txt\\\", \\\"exe\\\", \\\"dll\\\", \\\"TXT\\\", \\\"EXE\\\", \\\"DLL\\\", \\\"bin\\\", \\\"\\\", \\\"tx\\\", \\\"executable\\\"]))\\n    for i in range(25):\\n        p = r.choice(letters) + ''.join(r.choice(body) for _ in range(r.randint(0, 8)))\\n        add(p + r.choice([\\\"\\\", \\\".\\\", \\\"..\\\", \\\".txt.exe\\\", \\\".exe.dll\\\", \\\".txt.txt\\\", \\\".bad.ext\\\"]))\\n    for i in range(20):\\n        p = r.choice([\\\"\\\", \\\"1\\\", \\\"_\\\", \\\"-\\\", \\\"?\\\", \\\" \\\", \\\"é\\\", \\\"你\\\"])\\n        p += ''.join(r.choice(body) for _ in range(r.randint(0, 6)))\\n        add(p + \\\".\\\" + r.choice(exts))\\n    r.shuffle(out)\\n    return out\\n\",\"strategy_description\":\"Generate a deterministic mix of specification-valid filenames and targeted boundary cases covering digit counts, dot counts, prefix character rules, extension case and membership, empty components, punctuation, whitespace, Unicode letters, and extra separators.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": null,
+          "valid": false,
+          "shape_reason": "args_not_plain_list",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        },
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        },
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        },
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        },
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        },
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        },
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        },
+        {
+          "status": "unsupported",
+          "reason": "batch_compressed_output_limit"
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        "example.txt"
+      ],
+      [
+        "1example.dll"
+      ],
+      [
+        "s1sdf3.asd"
+      ],
+      [
+        "K.dll"
+      ],
+      [
+        "MY16FILE3.exe"
+      ],
+      [
+        "His12FILE94.exe"
+      ],
+      [
+        "_Y.txt"
+      ],
+      [
+        "?aREYA.exe"
+      ],
+      [
+        "/this_is_valid.dll"
+      ],
+      [
+        "this_is_valid.wow"
+      ],
+      [
+        "this_is_valid.txt"
+      ],
+      [
+        "this_is_valid.txtexe"
+      ],
+      [
+        "#this2_i4s_5valid.ten"
+      ],
+      [
+        "@this1_is6_valid.exe"
+      ],
+      [
+        "this_is_12valid.6exe4.txt"
+      ],
+      [
+        "all.exe.txt"
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "bae1238d92d9c59469187779edaa290a38549e02183a230c50bc0b48c3f607f2",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "c9001ced7222d0298d5e6ab01ec6b2bf72a867f8370e2915e049e6ac7dedf74e",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "1f1d75badf3f79822fe92ff21672311e787ded8ca0c9aab0c8ced90fd1193714",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "3f7a340a0875caaaadf4f5f03fc8cb83a66ff924edc852ab90f72c0f1ca168f3",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}

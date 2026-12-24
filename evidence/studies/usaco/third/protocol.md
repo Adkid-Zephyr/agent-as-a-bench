@@ -1,0 +1,6 @@
+# 2026 USACO Third Contest, separate confirmation cohort
+
+All five Silver/Gold/Platinum problems in the Third Contest using the USACO-Judge numeric comparator were selected before seeing the new outcomes. Dataset commit 075e8b5c9990a75e17a4603526cf268aa140d72d; 99 original submissions, 20 construction programs and 79 held-out programs. The nonnumeric checker tasks and Bronze are outside this cohort. No later replacement of a task or invalid slot.
+
+We used the same model, prompts, construction split, container, timeout, revision rule, acceptance seeds, deployment seeds and controls as the first cohort. The same hash ranking chooses four construction submissions per task. All five generators, 32-file prefixes and both eight-file controls must be frozen together before running any held-out candidate. The five target queues are interleaved across five workers. Complement requires a full official replay pass and an independently checked legal generated disagreement; a resource failure alone is unresolved. Compression counts definite wrong outputs among sample-passing candidates known to answer at least one official file incorrectly. Confirmed outcomes, unresolved slots and denominator are reported separately from the previous six problems.
+

@@ -1,0 +1,759 @@
+{
+  "operation_id": "construction/HumanEval/132/2/C/revision",
+  "system": "Build small Python input generators in a restricted container. Return one JSON object only, with Python source in code. No markdown. Never access files, network, environment, candidate/reference functions, hidden data, eval/exec/open, dunder names, classes or decorators. Allowed imports: random, math, itertools, collections, functools, statistics, copy. Use random.Random(seed). Input means a JSON list of positional arguments. Only construction sources are available; no future implementations. Do not use type(), object(), getattr(), globals(), locals().",
+  "user": {
+    "task_id": "HumanEval/132",
+    "prompt": "\ndef is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n",
+    "official_prompt": "\ndef is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n",
+    "entry_point": "is_nested",
+    "contract": "\n    assert isinstance(string, str), \"invalid inputs\" # $_CONTRACT_$\n    assert all(ch == \"[\" or ch == \"]\" for ch in string), \"invalid inputs\" # $_CONTRACT_$\n",
+    "domain_version": "conservative-input-domain",
+    "shape_limits": {
+      "serialized_bytes": 4096,
+      "max_depth": 8,
+      "max_leaves": 512,
+      "numeric_abs": 1000000
+    },
+    "parameter_restrictions": [
+      {
+        "name": "string",
+        "types": [
+          "str"
+        ],
+        "source": "contract_explicit_type_restriction",
+        "annotation": null
+      }
+    ],
+    "domain_note": "Plain JSON positional arguments only; finite bounded numbers; booleans excluded. Host shape checks do not prove semantic legality. Independent frozen EvalPlus v0.1.10 contract ACCEPT required. Observed root types are an explicit conservative restriction, not a proof of the original full domain.",
+    "task_specific_restriction": null,
+    "common_witness": [
+      "[[]]"
+    ],
+    "common_observations": [
+      {
+        "args": [
+          "[[]]"
+        ],
+        "valid": true,
+        "shape_reason": "HOST_SHAPE_ACCEPT_requires_contract_ACCEPT",
+        "contract_status": "ACCEPT",
+        "contract": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04828987499786308
+        },
+        "reference": {
+          "status": "ok",
+          "typed": {
+            "type": "bool",
+            "value": true
+          },
+          "generator_calls": 0,
+          "predicate_calls": 0,
+          "wall_seconds": 0.050294542001211084
+        },
+        "candidates": [
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.05688929100142559
+          },
+          {
+            "status": "exception",
+            "error_type": "NameError",
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.05407675000606105
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.056507875000534113
+          },
+          {
+            "status": "ok",
+            "typed": {
+              "type": "bool",
+              "value": false
+            },
+            "generator_calls": 0,
+            "predicate_calls": 0,
+            "wall_seconds": 0.06204370799969183
+          }
+        ],
+        "outcomes": [
+          "mismatch",
+          "mismatch",
+          "mismatch",
+          "mismatch"
+        ],
+        "first_differences": [
+          {
+            "path": [
+              "value"
+            ],
+            "reference": true,
+            "candidate": false,
+            "reason": "value"
+          },
+          {
+            "path": [],
+            "reference": {
+              "type": "bool",
+              "value": true
+            },
+            "candidate": null,
+            "reason": "type"
+          },
+          {
+            "path": [
+              "value"
+            ],
+            "reference": true,
+            "candidate": false,
+            "reason": "value"
+          },
+          {
+            "path": [
+              "value"
+            ],
+            "reference": true,
+            "candidate": false,
+            "reason": "value"
+          }
+        ]
+      }
+    ],
+    "previous_response": "{\"code\":\"import random\\n\\ndef G(seed):\\n    rng = random.Random(seed)\\n    values = []\\n    for n in range(7):\\n        limit = 1 << n\\n        for mask in range(limit):\\n            chars = []\\n            for bit in range(n):\\n                if (mask >> bit) & 1:\\n                    chars.append(']')\\n                else:\\n                    chars.append('[')\\n            values.append(''.join(chars))\\n    fixed = [\\n        '[[]]', '[]]]]]]][[[[[]', '[][]', '[]', '[[[[]]]]',\\n        '[]]]]]]]]]]', '[][][[]]', '[[]', '[]]', '[[]][[', '[[][]]',\\n        '', '[[[[[[[[[', ']]]]]]]]', '[[', ']]', '][', '][[]',\\n        '[][[', '[[[]', '[[[]]]', '[[[][]]]', '[][[]]', '[][][]',\\n        '[[[', '[[[[', ']]]', '[[[[[]]]', '[]][[]', '][[]][',\\n        '[[[]][[]]]', '[]]]][[[]', '[[[[[[[]', ']]]]][[[[',\\n        '[][[]]][[', '[[[]]][]', '[[[[ ]'.replace(' ', ''),\\n    ]\\n    values.extend(fixed)\\n    for n in range(80):\\n        length = rng.randrange(0, 36)\\n        chars = []\\n        for i in range(length):\\n            chars.append('[' if rng.randrange(2) == 0 else ']')\\n        values.append(''.join(chars))\\n    for outer in range(1, 10):\\n        for inner in range(1, 7):\\n            values.append('[' * outer + ']' * inner)\\n            values.append(']' * inner + '[' * outer)\\n    for n in range(1, 12):\\n        values.append('[]' * n)\\n        values.append('[' * n + ']' + ']' * (n - 1))\\n        values.append('[' + '[' * n + ']' * n + ']')\\n    rng.shuffle(values)\\n    return [[value] for value in values[:240]]\",\"strategy_description\":\"Generate deterministic legal bracket strings using exhaustive short strings, public and targeted edge cases, random longer strings, and structured nesting/unbalanced patterns. This probes depth tracking, resets after unmatched closers, empty input, repeated independent pairs, and nested subsequences.\"}",
+    "execution_feedback": {
+      "inputs_and_outcomes": [
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3555,
+            "sha256": "8a5ab02930251b39de9f74ac33aede3edc3cade44cca7363b239e640d6fdf2e7",
+            "preview": "[[\"[[[[]]]]\"],[\"[[]]]]\"],[\"[[[[[[]]]]]\"],[\"]]]][[[[[[[[[\"],[\"[][[][[]][][]]][[][][]]]\"],[\"][][][\"],[\"]][[][[]][[][[\"],[\"][]]]]\"],[\"[[[]][\"],[\"]][[[]]][]][]][]\"],[\"][[[[[[[\"],[\"[[]]]\"],[\"][][\"],[\"]]]]\"],[\"[[[[[[]]]]\"],[\"\"],[\"]]][]]\"],[\"][]][[\"],[\"[[]\"],[\"[]"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3324,
+            "sha256": "a858f1713c39edcb53be157bd5ef7d9fd0d61715143def73d81907b66ea090d5",
+            "preview": "[[\"[]]\"],[\"]][[\"],[\"[[][]\"],[\"[][[[[[[]]]\"],[\"[[[[[[[[[]]]]\"],[\"[[[[[[[[[]\"],[\"[]][[[]][][]]][]]]][[][[]\"],[\"][[[[[[[\"],[\"[[[[[[\"],[\"[[[[]]]]]]\"],[\"[[[[[[[]\"],[\"][[][]]][][[[[[][]]][[[][][[[][[]]\"],[\"]][[[]\"],[\"[[[]]]\"],[\"[[[[[]\"],[\"[[[[[[[[[]]\"],[\"]]]][\"]"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3423,
+            "sha256": "60c85fd24551817d3afe7b279f4d47a0396c107e15355c81f0812980e6df508e",
+            "preview": "[[\"[][][][][]\"],[\"[[[[[[]\"],[\"[[[[[[[[]]]]]\"],[\"[[[[[]]]\"],[\"]][[]]\"],[\"]][[][\"],[\"][[[\"],[\"][[[[\"],[\"][]]]]]][[][[][\"],[\"][[\"],[\"[[[[[[[[[[[]]]]]]]]]]]\"],[\"][]][]\"],[\"[][][][][][]\"],[\"[[[]][[]]]\"],[\"[[[]]\"],[\"[[[]]]\"],[\"[[[[]]\"],[\"[]\"],[\"\"],[\"[[[[[[[[]]]]"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3580,
+            "sha256": "dfd29f40b6170ddc19712ffa76bf17351586ddea1b57fd0cc0926d2c86dde39b",
+            "preview": "[[\"[][[]]\"],[\"][[[][\"],[\"[[[][[\"],[\"][[]]]]]]][[[]\"],[\"[[[[[[[[]]]]]]]]\"],[\"[[[[[[]]][\"],[\"]][[][[[][[[[][[[][\"],[\"]]]]]][[[[[[[\"],[\"][[[[\"],[\"[[[[\"],[\"[[[][[[]][][[][[]]][][\"],[\"[[][]\"],[\"]]]][[[[[[[\"],[\"[][]][[[[]]][[][[][][[[\"],[\"[]][[]\"],[\"[[[[[[[]]]]]"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3524,
+            "sha256": "04b4a3c058b6d5ef7a50d4b30cfa4c5452214c0873657e5caca98060f5f3609b",
+            "preview": "[[\"][]][]][[[][]]]]][][[[[[[[[][\"],[\"[[[][]\"],[\"[[[][\"],[\"]][[[\"],[\"[[]]]]\"],[\"]]][[[[[[\"],[\"[[[[[]\"],[\"][[[[[[\"],[\"[[[[[[[[[[[]]]]]]]]]]]\"],[\"]]][\"],[\"[]]]]]\"],[\"[[[]]]]\"],[\"]]]]][[\"],[\"[]]][]\"],[\"[]\"],[\"][[[\"],[\"]][][\"],[\"][[[[[]][[][][[]]][][]\"],[\"]]][["
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3423,
+            "sha256": "b4c5770eed29b0e1d4dc8874cda110ba1de9d1198abe64f925ba2ee3d3e143d0",
+            "preview": "[[\"[[[[[[[[]]]]]]]]\"],[\"]]][[[[[[[\"],[\"[[[][\"],[\"[[[][[]][][[[]][]][[]\"],[\"[][][]\"],[\"]]][[[[\"],[\"[[]][[][]]]][]]][][[\"],[\"[[[]]][]\"],[\"\"],[\"[[[[[[[[]]\"],[\"[\"],[\"[[[]\"],[\"]]]][\"],[\"]]]][[[[\"],[\"][]]][][]\"],[\"]]][\"],[\"[[]]]]\"],[\"]][[[[\"],[\"[[[]\"],[\"[[[[]]\"]"
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3490,
+            "sha256": "ec6d0f561169da1fa517771863cb29ce381839c5065da1c7d1562442ad580782",
+            "preview": "[[\"[]][][]]\"],[\"][[]]]\"],[\"][[][][[[][\"],[\"[[]]\"],[\"[[][[[\"],[\"]]][\"],[\"[[[]\"],[\"]]]]]][[[[[[\"],[\"]]]]][[[[[\"],[\"[[[[[[[[[]\"],[\"[][[][[[][]][[[[]][[[[]][[\"],[\"[]]][\"],[\"][[[[[[[[[\"],[\"[[]][][[[[][[][][]]][[[]]][]]\"],[\"]][[[[[[[\"],[\"]]][][[][][]]][][[]]\"],["
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3554,
+            "sha256": "36c672b9d6e94bc8ec7e68b68277ed192e450773808bb10a3e758375950c0e4f",
+            "preview": "[[\"[]]]]]]\"],[\"][[]]\"],[\"[]]\"],[\"[[[[[[[[]]]]]]]]\"],[\"[]]][][]]][][][]]]]][[][[[]]][]]\"],[\"][[[[[[\"],[\"[]][[[][[][[][[]][[[][\"],[\"][]][\"],[\"][\"],[\"[[]]\"],[\"[[[[[[[[]]]]]]]]\"],[\"[][[[[\"],[\"[]][[][][[][[[[[[][[[]]][]][][[]]][\"],[\"[[[]]]]]\"],[\"[][]][\"],[\"[[[["
+          },
+          "valid": false,
+          "shape_reason": "arity_mismatch",
+          "contract_status": "SHAPE_REJECT",
+          "contract": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "reference": {
+            "status": "INVALID",
+            "reason": "invalid_input_slot",
+            "wall_seconds": 0.0
+          },
+          "candidates": [
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            },
+            {
+              "status": "INVALID",
+              "reason": "invalid_input_slot",
+              "wall_seconds": 0.0
+            }
+          ],
+          "outcomes": [
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN",
+            "UNKNOWN"
+          ],
+          "first_differences": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "generator_checks": [
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3555,
+            "sha256": "8a5ab02930251b39de9f74ac33aede3edc3cade44cca7363b239e640d6fdf2e7",
+            "preview": "[[\"[[[[]]]]\"],[\"[[]]]]\"],[\"[[[[[[]]]]]\"],[\"]]]][[[[[[[[[\"],[\"[][[][[]][][]]][[][][]]]\"],[\"][][][\"],[\"]][[][[]][[][[\"],[\"][]]]]\"],[\"[[[]][\"],[\"]][[[]]][]][]][]\"],[\"][[[[[[[\"],[\"[[]]]\"],[\"][][\"],[\"]]]]\"],[\"[[[[[[]]]]\"],[\"\"],[\"]]][]]\"],[\"][]][[\"],[\"[[]\"],[\"[]"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04926174999854993
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3324,
+            "sha256": "a858f1713c39edcb53be157bd5ef7d9fd0d61715143def73d81907b66ea090d5",
+            "preview": "[[\"[]]\"],[\"]][[\"],[\"[[][]\"],[\"[][[[[[[]]]\"],[\"[[[[[[[[[]]]]\"],[\"[[[[[[[[[]\"],[\"[]][[[]][][]]][]]]][[][[]\"],[\"][[[[[[[\"],[\"[[[[[[\"],[\"[[[[]]]]]]\"],[\"[[[[[[[]\"],[\"][[][]]][][[[[[][]]][[[][][[[][[]]\"],[\"]][[[]\"],[\"[[[]]]\"],[\"[[[[[]\"],[\"[[[[[[[[[]]\"],[\"]]]][\"]"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04734837500291178
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3423,
+            "sha256": "60c85fd24551817d3afe7b279f4d47a0396c107e15355c81f0812980e6df508e",
+            "preview": "[[\"[][][][][]\"],[\"[[[[[[]\"],[\"[[[[[[[[]]]]]\"],[\"[[[[[]]]\"],[\"]][[]]\"],[\"]][[][\"],[\"][[[\"],[\"][[[[\"],[\"][]]]]]][[][[][\"],[\"][[\"],[\"[[[[[[[[[[[]]]]]]]]]]]\"],[\"][]][]\"],[\"[][][][][][]\"],[\"[[[]][[]]]\"],[\"[[[]]\"],[\"[[[]]]\"],[\"[[[[]]\"],[\"[]\"],[\"\"],[\"[[[[[[[[]]]]"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.046179791002941784
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3580,
+            "sha256": "dfd29f40b6170ddc19712ffa76bf17351586ddea1b57fd0cc0926d2c86dde39b",
+            "preview": "[[\"[][[]]\"],[\"][[[][\"],[\"[[[][[\"],[\"][[]]]]]]][[[]\"],[\"[[[[[[[[]]]]]]]]\"],[\"[[[[[[]]][\"],[\"]][[][[[][[[[][[[][\"],[\"]]]]]][[[[[[[\"],[\"][[[[\"],[\"[[[[\"],[\"[[[][[[]][][[][[]]][][\"],[\"[[][]\"],[\"]]]][[[[[[[\"],[\"[][]][[[[]]][[][[][][[[\"],[\"[]][[]\"],[\"[[[[[[[]]]]]"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04605250000167871
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3524,
+            "sha256": "04b4a3c058b6d5ef7a50d4b30cfa4c5452214c0873657e5caca98060f5f3609b",
+            "preview": "[[\"][]][]][[[][]]]]][][[[[[[[[][\"],[\"[[[][]\"],[\"[[[][\"],[\"]][[[\"],[\"[[]]]]\"],[\"]]][[[[[[\"],[\"[[[[[]\"],[\"][[[[[[\"],[\"[[[[[[[[[[[]]]]]]]]]]]\"],[\"]]][\"],[\"[]]]]]\"],[\"[[[]]]]\"],[\"]]]]][[\"],[\"[]]][]\"],[\"[]\"],[\"][[[\"],[\"]][][\"],[\"][[[[[]][[][][[]]][][]\"],[\"]]][["
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.0460407499995199
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3423,
+            "sha256": "b4c5770eed29b0e1d4dc8874cda110ba1de9d1198abe64f925ba2ee3d3e143d0",
+            "preview": "[[\"[[[[[[[[]]]]]]]]\"],[\"]]][[[[[[[\"],[\"[[[][\"],[\"[[[][[]][][[[]][]][[]\"],[\"[][][]\"],[\"]]][[[[\"],[\"[[]][[][]]]][]]][][[\"],[\"[[[]]][]\"],[\"\"],[\"[[[[[[[[]]\"],[\"[\"],[\"[[[]\"],[\"]]]][\"],[\"]]]][[[[\"],[\"][]]][][]\"],[\"]]][\"],[\"[[]]]]\"],[\"]][[[[\"],[\"[[[]\"],[\"[[[[]]\"]"
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04598937500122702
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3490,
+            "sha256": "ec6d0f561169da1fa517771863cb29ce381839c5065da1c7d1562442ad580782",
+            "preview": "[[\"[]][][]]\"],[\"][[]]]\"],[\"][[][][[[][\"],[\"[[]]\"],[\"[[][[[\"],[\"]]][\"],[\"[[[]\"],[\"]]]]]][[[[[[\"],[\"]]]]][[[[[\"],[\"[[[[[[[[[]\"],[\"[][[][[[][]][[[[]][[[[]][[\"],[\"[]]][\"],[\"][[[[[[[[[\"],[\"[[]][][[[[][[][][]]][[[]]][]]\"],[\"]][[[[[[[\"],[\"]]][][[][][]]][][[]]\"],["
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04624354199768277
+        },
+        {
+          "status": "ok",
+          "args": {
+            "truncated": true,
+            "serialized_bytes": 3554,
+            "sha256": "36c672b9d6e94bc8ec7e68b68277ed192e450773808bb10a3e758375950c0e4f",
+            "preview": "[[\"[]]]]]]\"],[\"][[]]\"],[\"[]]\"],[\"[[[[[[[[]]]]]]]]\"],[\"[]]][][]]][][][]]]]][[][[[]]][]]\"],[\"][[[[[[\"],[\"[]][[[][[][[][[]][[[][\"],[\"][]][\"],[\"][\"],[\"[[]]\"],[\"[[[[[[[[]]]]]]]]\"],[\"[][[[[\"],[\"[]][[][][[][[[[[[][[[]]][]][][[]]][\"],[\"[[[]]]]]\"],[\"[][]][\"],[\"[[[["
+          },
+          "generator_calls": 1,
+          "predicate_calls": 0,
+          "wall_seconds": 0.04642170799343148
+        }
+      ],
+      "compression_policy": "Every input/output value over512 serialized bytes is replaced uniformly by byte length, SHA256 and256-character preview. Full untruncated observations are saved locally. Status/outcomes and first differing path remain visible; this is not removal of failures."
+    },
+    "method": "C",
+    "phase": "revision",
+    "instruction": "Return {\"code\": ..., \"strategy_description\": ...}. Define G(seed)->args. Generate legal probes from the common task/domain and construction feedback. There is no extra diversity or donor-error-rate retention gate for C/D; individual invalid/unknown inputs consume slots. Use complete construction-pool feedback to revise the general generator and its parameters. This is the only revision. Return complete executable code; fresh-seed final checks give no more repair requests.",
+    "public_examples": [
+      [
+        "[[]]"
+      ],
+      [
+        "[]]]]]]][[[[[]"
+      ],
+      [
+        "[][]"
+      ],
+      [
+        "[]"
+      ],
+      [
+        "[[[[]]]]"
+      ],
+      [
+        "[]]]]]]]]]]"
+      ],
+      [
+        "[][][[]]"
+      ],
+      [
+        "[[]"
+      ],
+      [
+        "[]]"
+      ],
+      [
+        "[[]][["
+      ],
+      [
+        "[[][]]"
+      ],
+      [
+        ""
+      ],
+      [
+        "[[[[[[[["
+      ],
+      [
+        "]]]]]]]]"
+      ]
+    ],
+    "feedback_compression": "Large input/output values uniformly summarized at512 bytes; full records retained locally.",
+    "generator_determinism": "G(seed) must be a deterministic pure function of the seed. Use local random.Random(seed). Sort set outputs before iterating or converting to lists; never depend on set/hash iteration order, process state, wall time or the execution mode. The shared A/B initial on-prefix is checked from actual independently executed outputs, not inferred from equal seeds.",
+    "construction_source_references": [
+      {
+        "index": 0,
+        "sha256": "3e1df446e2c34f15ddcf6efe589e4335c801281303dabaafe0fcd6d49e67af07",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 1,
+        "sha256": "8b74654fa8d9f064ed23185735cfdfcaea661d0a1555c766709d5d8d31c45697",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 2,
+        "sha256": "c9cbfc1c6b1c34af3264fc1409f3d2e7547309bdabb4f3ac4b30c6b18711d6e7",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      },
+      {
+        "index": 3,
+        "sha256": "6f363e94dc4eaa2740b1eb71bd38ce95a9465443639bdf2aeadaed6f5dd9f181",
+        "status": "upstream implementation text omitted pending redistribution-rights review"
+      }
+    ]
+  },
+  "projection_note": "Structured prompt projection; source-code inputs are hash-referenced, not reproduced. This is not the exact original request."
+}
