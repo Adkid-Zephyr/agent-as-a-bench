@@ -1,6 +1,6 @@
 # Agent as a Bench
 
-[**What Do AI-Generated Tests Contribute to Evaluation?**](https://openreview.net/forum?id=PbGc4khrjc) · [Paper PDF](https://openreview.net/pdf?id=PbGc4khrjc) · [Supplement](https://openreview.net/attachment?id=PbGc4khrjc&name=supplementary_material) · [Methods](evidence/docs/METHODS.md) · [Result map](evidence/docs/RESULTS_REPRODUCTION.md)
+[**What Do AI-Generated Tests Contribute to Evaluation?**](https://arxiv.org/abs/2612.41635) · [arXiv PDF](https://arxiv.org/pdf/2612.41635) · [OpenReview](https://openreview.net/forum?id=PbGc4khrjc) · [OpenReview PDF](https://openreview.net/pdf?id=PbGc4khrjc) · [Supplement](https://openreview.net/attachment?id=PbGc4khrjc&name=supplementary_material) · [Methods](evidence/docs/METHODS.md) · [Result map](evidence/docs/RESULTS_REPRODUCTION.md)
 
 Fengshuo Liu, Zeyuan Wang, Jing Wang, Lie Luo, Ying Liu, Ruize Sun, Zhenghan Song, Yanran Li
 
@@ -31,7 +31,7 @@ For a focused check, run `python3 -B verify.py --group rebuttal` or `python3 -B 
 
 ## Version and attribution
 
-The [OpenReview record](https://openreview.net/forum?id=PbGc4khrjc) dates the submission to 16 September 2026 and the revision to 19 November 2026. Cite the paper using that record and include the repository commit when referring to an experiment.
+The [OpenReview record](https://openreview.net/forum?id=PbGc4khrjc) dates the submission to 16 September 2026 and the revision to 19 November 2026. Cite [arXiv:2612.41635](https://arxiv.org/abs/2612.41635) and include the repository commit when referring to an experiment.
 
 The `evidence/` directory preserves all 7,045 files of the [review mirror](https://anonymous.4open.science/r/agent-as-a-bench-1C88/) as checked on 24 December 2026, including the historical anonymous citation files. Its Git tree ID is `d4436ea1fc842c110f475c53accdda1455f7e352`. Verify it from the repository root with `git rev-parse HEAD:evidence`. The [manifest](evidence/MANIFEST.json) lists the other 7,044 files and their SHA-256 checksums.
 
